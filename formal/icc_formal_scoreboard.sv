@@ -247,6 +247,24 @@ module icc_formal_scoreboard #(
         {stat_merges, stat_cross_src_merges, stat_mem_reads} == {merges, cross_merges, memory_reads});
 
     if (CHECK_CORE_STATS) begin : g_core_stats
+        localparam int REPLIES_OWED_W = $clog2(ENTRIES * READERS_PER_ENTRY + BYPASS_ENTRIES + 1);
+        logic [REPLIES_OWED_W-1:0] replies_owed;
+        logic [COUNTER_W-1:0] reply_credits;
+
+        always_comb begin
+            replies_owed = '0;
+            for (int i = 0; i < SLOTS; i++) begin
+                if (phase[i] != FREE) replies_owed += REPLIES_OWED_W'(reader_total[i]);
+            end
+            if (returning_slot >= 0) replies_owed -= REPLIES_OWED_W'(reply_index);
+        end
+
+        always_ff @(posedge clk) begin
+            if (reset) reply_credits <= '0;
+            else if (req_fire && !rsp_fire) reply_credits <= reply_credits + 1'b1;
+            else if (rsp_fire && !req_fire) reply_credits <= reply_credits - 1'b1;
+        end
+
         a_reset_clears_counters: assert property (@(posedge clk)
             reset |=> {stat_leaders, stat_full_bypass, stat_reader_bypass, stat_nonmergeable,
                        stat_replies, stat_peak_entries} == '0);
@@ -255,9 +273,16 @@ module icc_formal_scoreboard #(
             {leaders, table_bypasses, reader_bypasses, nonmergeable_reads});
         a_completion_counters: assert property (@(posedge clk) disable iff (reset)
             {stat_replies, stat_peak_entries} == {replies, peak_entries});
-        a_drained_accounting: assert property (@(posedge clk) disable iff (reset)
-            idle |-> (stat_leaders + stat_full_bypass + stat_reader_bypass + stat_nonmergeable) == stat_mem_reads
-                  && (stat_mem_reads + stat_merges) == stat_replies);
+
+        // Check conservation on every cycle, modulo counter width. At idle,
+        // the command buffer and reader lists are empty, yielding the drained totals.
+        a_command_accounting: assert property (@(posedge clk) disable iff (reset)
+            (stat_leaders + stat_full_bypass + stat_reader_bypass + stat_nonmergeable) ==
+            (stat_mem_reads + COUNTER_W'(mem_req_valid)));
+        a_reply_accounting: assert property (@(posedge clk) disable iff (reset)
+            (stat_mem_reads + stat_merges + COUNTER_W'(mem_req_valid)) == (stat_replies + reply_credits));
+        a_reply_credits_match_reader_lists: assert property (@(posedge clk) disable iff (reset)
+            reply_credits == COUNTER_W'(replies_owed));
 
         c_attribute_isolation: cover property (@(posedge clk) disable iff (reset)
             req_fire && req_mergeable && same_line_other_attr && match_slot < 0);

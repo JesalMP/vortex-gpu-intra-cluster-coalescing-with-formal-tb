@@ -38,5 +38,5 @@ FORMAL_BUILD := $(BUILD)/formal/$(FORMAL_PROFILE)
 .PHONY: formal
 formal:
 	mkdir -p "$(FORMAL_BUILD)"
-	cd "$(FORMAL_BUILD)" && ICC_PROFILE="$(FORMAL_PROFILE)" VORTEX_DIR="$(VORTEX_DIR)" \
+	cd "$(FORMAL_BUILD)" && ICC_ROOT="$(CURDIR)" ICC_PROFILE="$(FORMAL_PROFILE)" VORTEX_DIR="$(VORTEX_DIR)" \
 		"$(JASPER)" $(JASPER_FLAGS) "$(abspath formal/run_jasper.tcl)"

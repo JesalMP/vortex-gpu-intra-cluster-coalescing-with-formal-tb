@@ -1,6 +1,19 @@
 # ICC_PROFILE selects a proof configuration. Run from a dedicated project directory.
-set here [file dirname [file normalize [info script]]]
-set icc [file dirname $here]
+# Jasper can execute startup Tcl with an empty [info script]. Make passes the
+# source root explicitly because Jasper's working directory is the build directory.
+if {[info exists ::env(ICC_ROOT)] && $::env(ICC_ROOT) ne ""} {
+    set icc [file normalize $::env(ICC_ROOT)]
+} elseif {[info script] ne ""} {
+    set icc [file dirname [file dirname [file normalize [info script]]]]
+} else {
+    set icc [pwd]
+}
+set here [file join $icc formal]
+if {![file isfile [file join $icc rtl icc_read_coalescer.sv]] ||
+    ![file isfile [file join $here icc_formal_scoreboard.sv]]} {
+    error "ICC source files not found under '$icc'. Set ICC_ROOT to the directory containing rtl/ and formal/, or run make formal from that directory."
+}
+
 set profile small
 if {[info exists ::env(ICC_PROFILE)]} { set profile $::env(ICC_PROFILE) }
 
@@ -75,5 +88,13 @@ if {[info exists ::env(ICC_SETUP_ONLY)] && $::env(ICC_SETUP_ONLY) eq "1"} { retu
 set limit 15m
 if {[info exists ::env(ICC_PROVE_LIMIT)]} { set limit $::env(ICC_PROVE_LIMIT) }
 set_prove_time_limit $limit
-prove -all
+if {[info exists ::env(ICC_PROVE_PROPERTY)] && $::env(ICC_PROVE_PROPERTY) ne ""} {
+    puts "ICC formal target: $::env(ICC_PROVE_PROPERTY)"
+    prove -property [list $::env(ICC_PROVE_PROPERTY)]
+} else {
+    prove -all
+}
 report -results -force -file [file join [pwd] icc_${profile}.rpt]
+foreach property [get_property_list -include {type assert status undetermined}] {
+    puts "ICC undetermined assertion: $property"
+}
