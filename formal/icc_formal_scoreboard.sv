@@ -1,4 +1,4 @@
-// Port-level reference model shared by the standalone and native-bus proofs.
+// Port-level reference model for the standalone ICC read coalescer proof.
 module icc_formal_scoreboard #(
     parameter int LINE_ADDR_W = 4,
     parameter int DATA_W = 16,
@@ -211,7 +211,6 @@ module icc_formal_scoreboard #(
     a_reset_clears_state: assert property (@(posedge clk)
         reset |=> idle && !mem_req_valid && !rsp_valid &&
         {stat_merges, stat_cross_src_merges, stat_mem_reads} == '0);
-    // The native adapter only exposes ready on a selected, valid socket.
     a_request_admission: assert property (@(posedge clk) disable iff (reset)
         (req_valid || CHECK_CORE_STATS) |-> req_ready == expected_ready);
     a_command_valid: assert property (@(posedge clk) disable iff (reset)

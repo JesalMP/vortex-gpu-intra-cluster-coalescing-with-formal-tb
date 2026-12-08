@@ -1,8 +1,10 @@
 # Vortex GPU RTL and intra-cluster coalescing
 
-**Start at `VX_cluster.sv`.** The proposed ICC hook is between the memory outputs of the sockets and the input ports of their shared L2. The ICC starter contains a generic RTL coalescer and a Vortex bus adapter. The native-bus fixture connects that adapter to two mock socket clients and a mock L2. The cluster connection described here is the next integration step. [ICC starter README](README.md#interface-contract-and-placement)
+**Start at `VX_cluster.sv`.** The proposed ICC hook is between the memory outputs of the sockets and the input ports of their shared L2. The ICC starter contains a generic RTL coalescer and a Vortex bus adapter. The cluster connection described here is the next integration step. [ICC starter README](README.md#interface-contract-and-placement)
 
 The source links below follow this workspace layout, with `icc_rtl/` beside `vortex-gpu/`. The local Vortex revision is `0b099b863`. Its `VX_cluster.sv` and `VX_mem_bus_if.sv` match the revision pinned by the starter. [Pinned Vortex revision](https://github.com/vortexgpgpu/vortex/tree/26e042b4f41d7f66dcb0f8beaba24fdc45381889)
+
+**ICC reading order** → `VX_cluster` → `VX_mem_bus_if` and `VX_gpu_pkg` → `VX_socket` and `VX_mem_bus_arb` → `icc_vortex_read_link` → `icc_read_coalescer`. Use `VX_cache_mshr` when reasoning about downstream fill counts.
 
 ## 1. The RTL hierarchy
 
@@ -59,7 +61,7 @@ flowchart LR
 2. `VX_mem_unit` owns the core's local-memory plumbing and routes global requests through its D-cache ports. The socket connects those ports to its L1 D-cache, with optional translation and link buffering. An L1 hit returns data to the core. A normal L1 read miss sends a fill request out of the socket. [VX_mem_unit.sv](../vortex-gpu/hw/rtl/core/VX_mem_unit.sv), [VX_socket.sv](../vortex-gpu/hw/rtl/VX_socket.sv)
 3. After the ICC hook, L2 looks up the requested beat. An L2 hit can satisfy the request locally. An L2 miss can cause traffic farther downstream through L3 and the external memory path. Disabled L2 and L3 levels elaborate their wrappers in pass-through mode. [VX_cache_wrap.sv](../vortex-gpu/hw/rtl/cache/VX_cache_wrap.sv), [Cache hierarchy](../vortex-gpu/docs/designs/cache_subsystem.md#1-where-each-level-lives)
 
-`VX_lsu_sched_if` and `VX_lsu_mem_if` both have request and response handshakes. `VX_lsu_mem_if` adds a request `mask` selecting the lanes participating in a transfer and a response `mask` identifying the lanes returned. `addr`, `data`, `byteen`, and `user` are per-lane request fields. `user` carries the memory attributes on the D-cache path. The packet carries a shared `rw` and `tag`. At the socket-to-L2 hook, `VX_mem_bus_if` instead carries one beat per request, with one address, one tag, and a byte-enable mask. [Scheduler interface](../vortex-gpu/hw/rtl/interfaces/VX_lsu_sched_if.sv), [Lane memory interface](../vortex-gpu/hw/rtl/mem/VX_lsu_mem_if.sv)
+`VX_lsu_sched_if` and `VX_lsu_mem_if` both have request and response handshakes. The request `mask` selects participating lanes, and the response `mask` identifies the lanes returned. `addr`, `data`, and `byteen` are per-lane request fields, while `rw` and `tag` apply to the packet. The scheduler interface calls its per-lane request attributes `attr` and marks the first and last response packets with `sop` and `eop`. The lane memory interface carries per-lane attributes in `user`. At the socket-to-L2 hook, `VX_mem_bus_if` carries one beat per request, with one address, one tag, and a byte-enable mask. [Scheduler interface](../vortex-gpu/hw/rtl/interfaces/VX_lsu_sched_if.sv), [Scheduler payload types](../vortex-gpu/hw/rtl/VX_gpu_pkg.sv), [Lane memory interface](../vortex-gpu/hw/rtl/mem/VX_lsu_mem_if.sv)
 
 ## 2. The exact socket-to-L2 link
 
@@ -74,7 +76,7 @@ VX_socket[s].mem_bus_if[p]
                                            L2 request output / response input
 ```
 
-Read the first chain from top to bottom for requests and from bottom to top for replies. `i` is the flattened socket/port index. `g_socket_l2` connects the socket trunk directly in the ordinary configuration. With the output merger enabled, the graphics block steers its aperture traffic before passing the remaining trunk traffic into `l2_link_bus_if`. `g_l2_link` is a direct connection when `VX_CFG_L2_LINK_LATENCY` is zero. Otherwise `VX_mem_bus_delay` pipelines both directions and reports `empty` when both pipelines are drained. [Cluster wiring](../vortex-gpu/hw/rtl/VX_cluster.sv), [Bus delay](../vortex-gpu/hw/rtl/mem/VX_mem_bus_delay.sv)
+Read the first chain from top to bottom for requests and from bottom to top for replies. `i` is the flattened socket/port index. `g_socket_l2` connects the socket trunk directly in the ordinary configuration. With the output merger enabled, the graphics block steers its aperture traffic before passing the remaining trunk traffic into `l2_link_bus_if`. When `VX_CFG_L2_LINK_LATENCY` is zero, `g_l2_link` uses `VX_mem_bus_connect` to wire the channels directly. Otherwise `VX_mem_bus_delay` pipelines both directions and reports `empty` when both pipelines are drained. [Cluster wiring](../vortex-gpu/hw/rtl/VX_cluster.sv), [Direct connection](../vortex-gpu/hw/rtl/mem/VX_mem_bus_connect.sv), [Bus delay](../vortex-gpu/hw/rtl/mem/VX_mem_bus_delay.sv)
 
 Inside `VX_socket`, memory port 0 arbitrates between I-cache and D-cache traffic and any enabled texture, ray-tracing, or async-copy clients. Additional ports carry D-cache traffic. In a many-to-few connection, `VX_mem_bus_arb` inserts a source-selection field in the outgoing tag and uses that field to select the reply destination. This is why ICC saves the **entire** tag seen on each socket bus. Once ICC returns it, upstream routing can recover the original requester. [Socket memory ports](../vortex-gpu/hw/rtl/VX_socket.sv), [Bus arbitration and tag routing](../vortex-gpu/hw/rtl/mem/VX_mem_bus_arb.sv)
 
@@ -197,38 +199,41 @@ The waiting state includes a leader whose command is still queued. A follower ca
 
 ## 6. Two sockets, one read
 
-The fixture drives socket A and socket B with the same beat address (`0x123`) and different original tags. A starts with `rsp_ready = 0` and B starts ready. The bridge grants A first and accepts B on a later edge. The mock L2 returns the downstream tag it observed. [Native-bus fixture and `run_pair`](tb/tb_icc_vortex_read_link.sv)
+In this example, socket A and socket B request the same beat address (`0x123`) with different original tags. A starts with `rsp_ready = 0` and B starts ready. The bridge grants A first and accepts B on a later edge. L2 returns the downstream tag it observed. [Read adapter](rtl/icc_vortex_read_link.sv)
 
 ```mermaid
 sequenceDiagram
     participant A as Socket A
     participant B as Socket B
     participant I as ICC bridge
-    participant L as Mock L2
+    participant L as L2
 
     A->>I: Accept read for beat 0x123 with tag A
-    B->>I: Accept same beat with tag B and append follower
-    I->>L: One read command with bridge ID
+    par Upstream request
+        B->>I: Accept same beat with tag B and append follower
+    and Downstream command
+        I->>L: One read command with bridge ID
+    end
     L-->>I: One data beat with the same bridge ID
     Note over A,I: A stalls. Bridge keeps the first reply stable.
     I-->>A: Accept reply with tag A when A becomes ready
     I-->>B: Accept reply with tag B on a later edge
 ```
 
-In the fixture, the acceptance of B's read and the transfer of the queued leader command can occur on the same edge. The following is one valid rising-edge trace, with illustrative edge numbers.
+In this example, the acceptance of B's read and the transfer of the queued leader command occur on the same edge. The table shows the relevant rising edges and skips the idle edge before the L2 response.
 
 | Edge | Socket side | L2 side | State after the edge |
 | --- | --- | --- | --- |
 | 0 | A's `req_valid && req_ready` accepts tag A. B holds its request. | The leader command is loaded into the command register. | One pending entry with reader A. |
 | 1 | B's request handshakes and adds tag B. | `mem_req_valid && mem_req_ready` sends the leader command. | One pending entry with readers A and B. |
-| 2 | The reader list stays allocated. | A response handshakes with that command's ID. | `pending` clears. The reply buffer holds the data. |
-| 3 | A sees `rsp_valid = 1` and keeps `rsp_ready = 0`. B's reply waits. | `mem_rsp_ready = 0` while the buffer is occupied. | Tag A and its data stay stable. |
-| 4 | A raises `rsp_ready` and accepts its reply. | The buffer stays occupied. | The next reader is B. |
-| 5 | B accepts its reply with tag B. | The single downstream read is fully served. | ICC frees the slot and can assert `idle`. |
+| 3 | The reader list stays allocated. | A response handshakes with that command's ID. | `pending` clears. The reply buffer holds the data. |
+| 4–6 | A sees `rsp_valid = 1` and keeps `rsp_ready = 0`. B's reply waits. | `mem_rsp_ready = 0` while the buffer is occupied. | Tag A and its data stay stable. |
+| 7 | A raises `rsp_ready` and accepts its reply. | The buffer stays occupied. | The next reader is B. |
+| 8 | B accepts its reply with tag B. | The single downstream read is fully served. | ICC frees the slot and can assert `idle`. |
 
-With merging disabled in the fixture, A and B each receive a downstream ID from the bypass pool. The two cases deliver the same data and original tags to both sockets.
+With merging disabled, A and B each receive a downstream ID from the bypass pool. The two cases deliver the same data and original tags to both sockets.
 
-| Fixture case | Socket requests accepted | L2-facing reads accepted | Socket replies accepted |
+| Example case | Socket requests accepted | L2-facing reads accepted | Socket replies accepted |
 | --- | ---: | ---: | ---: |
 | Merge enabled | 2 | 1 | 2 |
 | Merge disabled | 2 | 2 | 2 |
@@ -242,6 +247,8 @@ With merging disabled in the fixture, A and B each receive a downstream ID from 
 | `icc_read_coalescer` | Proposed socket-to-L2 read path inside a cluster | Duplicate read transactions reaching L2 from outstanding requests that share a physical beat. |
 
 `VX_cache_cluster` connects a socket's client ports to its L1 cache wrappers. `VX_cache_wrap` selects the enabled cache and handles the bypass path, including pass-through configurations. `VX_cache` distributes requests across `VX_cache_bank` instances. On a miss, a bank uses its miss status holding register (`VX_cache_mshr`) to track requests awaiting a fill. Compatible same-line, same-sector misses can form a chain and replay from one fill. The L2 wrapper uses this same cache machinery. [L1 cache cluster](../vortex-gpu/hw/rtl/cache/VX_cache_cluster.sv), [Cache wrapper](../vortex-gpu/hw/rtl/cache/VX_cache_wrap.sv), [Banked cache](../vortex-gpu/hw/rtl/cache/VX_cache.sv), [Cache bank](../vortex-gpu/hw/rtl/cache/VX_cache_bank.sv), [MSHR and replay](../vortex-gpu/docs/designs/cache_subsystem.md#45-mshr-and-same-line-chaining)
+
+When tracing an ordinary read in the MSHR, start with `allocate_valid` and `allocate_ready`. `allocate_id` identifies the new slot. `allocate_pending` and `allocate_previd` indicate a matching pending request and its slot. The bank's `finalize_*` signals release a hit's slot or retain and link a pending miss. `fill_valid` and `fill_id` identify the incoming fill and the slot that originated it. `dequeue_valid` and `dequeue_ready` then coordinate consumption of saved requests on the bank's fill-forward or replay path. [VX_cache_mshr.sv](../vortex-gpu/hw/rtl/cache/VX_cache_mshr.sv)
 
 For a read that would hit in L2, ICC can save an L2 input transaction while external fills stay at zero. For two overlapping L2 misses, the native L2 MSHR may already serve both from one fill. Count the socket-to-L2 read handshakes and the L2 memory-side fill requests at their separate observation points.
 
@@ -273,7 +280,7 @@ This is an integration sketch. Solid arrows are requests, dashed arrows are resp
 | `reset` | Reset clears ICC IDs and saved readers. Coordinate reset across the participating endpoints or drain first so outstanding downstream replies cannot arrive after their IDs have been cleared or reused. |
 | `read_mergeable[p]` | Format qualification is a hardware test. Safe sharing is a separate system policy. Start with a physical beat of immutable input data whose writers are excluded for the duration of the outstanding reads. |
 
-Busy and flush both need visibility into outstanding bridge work. Preserve the native ordering of fences and writes when splitting traffic, including the relative order at any shared port. [Cluster busy reduction](../vortex-gpu/hw/rtl/VX_cluster.sv), [Wrapper request accounting](../vortex-gpu/hw/rtl/cache/VX_cache_bypass.sv), [Flush interface and injector](../vortex-gpu/hw/rtl/core/VX_dcr_flush.sv), [Cache flush sequence](../vortex-gpu/docs/designs/cache_subsystem.md#6-flush-architecture)
+Busy and flush both need visibility into outstanding bridge work. Preserve the native ordering of fences and writes when splitting traffic, including the relative order at any shared port. [Cluster busy reduction](../vortex-gpu/hw/rtl/VX_cluster.sv), [Wrapper request accounting](../vortex-gpu/hw/rtl/cache/VX_cache_bypass.sv), [Flush interface](../vortex-gpu/hw/rtl/interfaces/VX_dcr_flush_if.sv), [Flush injector](../vortex-gpu/hw/rtl/core/VX_dcr_flush.sv), [Cache flush sequence](../vortex-gpu/docs/designs/cache_subsystem.md#6-flush-architecture)
 
 ## 9. Counters and verification
 
@@ -281,8 +288,8 @@ Busy and flush both need visibility into outstanding bridge work. Preserve the n
 | --- | --- |
 | `stat_leaders` | Acceptance of a read that allocates a tracked entry. |
 | `stat_merges`, `stat_cross_src_merges` | Acceptance of a follower, and the subset whose source differs from its leader's source. The adapter exports the subset as `stat_cross_port_merges`. |
-| `stat_full_bypass` | A mergeable read sends a separate command because a new tracked slot is needed and the tracked table is full. |
-| `stat_reader_bypass` | A mergeable read sends a separate command because the matching pending entry's reader list is full. |
+| `stat_full_bypass` | Acceptance of a mergeable read routed to bypass because the tracked table is full and a new tracked slot is needed. |
+| `stat_reader_bypass` | Acceptance of a mergeable read routed to bypass because the matching pending entry's reader list is full. |
 | `stat_nonmergeable` | Acceptance of an ordinary read with merging permission clear. |
 | `stat_mem_reads`, `stat_replies` | Downstream command handshakes and upstream reply handshakes. |
 | `stat_peak_entries` | Highest observed occupancy of tracked slots, including slots still sending replies. |
@@ -296,10 +303,8 @@ L2-facing reads = accepted reads - merges
 socket replies  = accepted reads
 ```
 
-Use the **standalone testbench** to see full-table hits, reader-limit bypass, out-of-order replies, a merge on the same edge as a reply, and bypass-credit recovery. Use the **native-bus testbench** to see arbitration, tag replacement/restoration, and a real `VX_mem_bus_if` stall. Its L2 responder and socket clients are test models. Its counts describe two controlled transactions, while full-GPU IPC, area, and timing require their own experiments. [Standalone testbench](tb/tb_icc_read_coalescer.sv), [Native-bus testbench](tb/tb_icc_vortex_read_link.sv)
+From `icc_rtl/`, `make test` runs the standalone coalescer test with Verilator. It exercises full-table hits, reader-limit bypass, out-of-order replies, a merge on the same edge as a reply, and bypass-credit recovery. [Makefile](Makefile) · [Standalone testbench](tb/tb_icc_read_coalescer.sv)
 
-From `icc_rtl/`, `make test` runs the standalone Verilator fixture. `make vortex-test VORTEX_DIR=../vortex-gpu` builds the native-interface fixture against the adjacent checkout. The README records the exact Vortex pin used for its reference run and lists software prerequisites. [Makefile](Makefile), [Simulation instructions](README.md#run-it)
-
-The formal harnesses observe handshakes and maintain their own model of accepted reads and outstanding IDs. The shared scoreboard checks unique ID ownership, correct destination and tag, data fanout, payload stability during stalls, and accounting. The adapter harness also checks grant and reply selection and preservation of Vortex tags. The bounded drain property assumes an interval with no new reads, ready consumers, and a downstream model serving owed replies. [Core harness](formal/icc_core_formal.sv), [Adapter harness](formal/icc_vortex_formal.sv), [Formal scoreboard](formal/icc_formal_scoreboard.sv), [Formal profiles](README.md#run-formal-on-olympus)
+The formal harness exercises the standalone ICC coalescer. Its scoreboard observes handshakes and maintains its own model of accepted reads and outstanding IDs. It checks unique ID ownership, correct destination and tag, data fanout, payload stability during stalls, and accounting. The bounded drain property assumes an interval with no new reads, ready consumers, and a downstream model serving owed replies. [Core harness](formal/icc_core_formal.sv), [Formal scoreboard](formal/icc_formal_scoreboard.sv), [Formal profiles and results](formal/VERIFICATION.md)
 
 For the first full-GPU comparison, keep the arbitration, ingress port count, and outstanding-read budget the same across runs. Compare immutable shared input against a disjoint-beat control, and record both the L2-facing traffic and the lower-level fills. [Experiment plan in the starter](README.md#interface-contract-and-placement)

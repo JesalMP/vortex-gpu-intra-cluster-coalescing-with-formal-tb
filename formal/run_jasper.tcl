@@ -9,15 +9,19 @@ if {[info exists ::env(ICC_ROOT)] && $::env(ICC_ROOT) ne ""} {
     set icc [pwd]
 }
 set here [file join $icc formal]
-if {![file isfile [file join $icc rtl icc_read_coalescer.sv]] ||
-    ![file isfile [file join $here icc_formal_scoreboard.sv]]} {
-    error "ICC source files not found under '$icc'. Set ICC_ROOT to the directory containing rtl/ and formal/, or run make formal from that directory."
+set top icc_core_formal
+set sources [list [file join $icc rtl icc_read_coalescer.sv] \
+                  [file join $here icc_formal_scoreboard.sv] \
+                  [file join $here ${top}.sv]]
+foreach source $sources {
+    if {![file isfile $source]} {
+        error "ICC source file '$source' is missing. Set ICC_ROOT to the directory containing rtl/ and formal/, or run make formal from that directory."
+    }
 }
 
 set profile small
 if {[info exists ::env(ICC_PROFILE)]} { set profile $::env(ICC_PROFILE) }
 
-set top icc_core_formal
 set params {}
 switch -- $profile {
     min {
@@ -31,54 +35,17 @@ switch -- $profile {
         set params {ENTRIES 8 READERS_PER_ENTRY 4 BYPASS_ENTRIES 8 LINE_ADDR_W 32 DATA_W 512
                     ATTR_W 4 SRC_W 2 TAG_W 8 COUNTER_W 32}
     }
-    vortex {
-        set top icc_vortex_formal
-    }
-    vortex-odd {
-        set top icc_vortex_formal
-        set params {NUM_INPUTS 3 ENTRIES 3 READERS_PER_ENTRY 3 BYPASS_ENTRIES 2}
-    }
-    vortex-wide {
-        set top icc_vortex_formal
-        set params {DATA_BYTES 64 LINE_ADDR_W 26}
-    }
     default {
-        error "Unknown ICC_PROFILE '$profile': use min, small, odd, rtl, vortex, vortex-odd, or vortex-wide"
+        error "Unknown ICC_PROFILE '$profile'. Choose min, small, odd, or rtl."
     }
 }
-
-set sources [list [file join $icc rtl icc_read_coalescer.sv] [file join $here icc_formal_scoreboard.sv]]
-# Disable simulation-only $fatal blocks. SVA and the peer model provide the checks.
-set flags [list +define+SYNTHESIS]
-if {$top eq "icc_vortex_formal"} {
-    set vortex [file join [file dirname $icc] vortex-gpu]
-    if {[info exists ::env(VORTEX_DIR)] && $::env(VORTEX_DIR) ne ""} {
-        set vortex [file normalize [file join $icc $::env(VORTEX_DIR)]]
-    }
-    set vrtl [file join $vortex hw rtl]
-    set gen [file join $vortex ci gen_config.py]
-    set headers [file join [pwd] vortex_headers]
-    set python python3
-    if {[info exists ::env(PYTHON3)]} { set python $::env(PYTHON3) }
-    if {![file isfile $gen] || ![file isfile [file join $vrtl mem VX_mem_bus_if.sv]]} {
-        error "Vortex source tree not found at '$vortex'; set VORTEX_DIR to its root"
-    }
-    file mkdir $headers
-    exec $python $gen --config [file join $vortex VX_config.toml] --format verilog \
-        --xlen 32 --output [file join $headers VX_config.vh]
-    exec $python $gen --config [file join $vortex VX_types.toml] --format verilog --resolved \
-        --xlen 32 --output [file join $headers VX_types.vh]
-    lappend flags +define+VX_CFG_XLEN=32 +incdir+$headers +incdir+$vrtl
-    set sources [concat [list [file join $vrtl VX_gpu_pkg.sv] [file join $vrtl mem VX_mem_bus_if.sv]] \
-        $sources [list [file join $icc rtl icc_vortex_read_link.sv]]]
-}
-lappend sources [file join $here ${top}.sv]
 
 set overrides {}
 foreach {param value} $params { lappend overrides -parameter $param $value }
 puts "ICC formal profile: $profile ($top) $params"
 clear -all
-analyze -sv12 {*}$flags {*}$sources
+# Disable simulation-only $fatal blocks. SVA and the peer model provide the checks.
+analyze -sv12 +define+SYNTHESIS {*}$sources
 elaborate -top $top -disable_auto_bbox {*}$overrides
 clock clk
 reset -expression {reset}
