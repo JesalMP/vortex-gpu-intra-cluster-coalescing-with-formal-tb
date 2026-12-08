@@ -1,0 +1,1496 @@
+# ----------------------------------------
+# Jasper Version Info
+# tool      : Jasper 2024.09
+# platform  : Linux 4.18.0-553.191.1.el8_10.x86_64
+# version   : 2024.09 FCS 64 bits
+# build date: 2024.09.26 14:35:17 UTC
+# ----------------------------------------
+# started   : 2026-12-07 19:21:17 CST
+# hostname  : n01-zeus.olympus.ece.tamu.edu.(none)
+# pid       : 1023579
+# arguments : '-label' 'session_0' '-console' '//127.0.0.1:40249' '-nowindow' '-style' 'windows' '-exitonerror' '-data' 'AAABQHicVU/bDcIwEHOR+GOVUMQfUpdgAtSWUEAprdIH/MF4jMEmwTGqRCNF53Ns5y4BkD1DCNBJPr+KLMH8xH4xZ/avWQWWk3mSRMMKBgVy9ChxZv9GytqghiWq4Pl2REd81bXEORxaeSzRFjts+DbS5cU9mFlRMbBecCMXUwx/cOQ6abz6Rlkxs5SyInsn6jmDwUmJtTSGXMFf/rmUaKDrwLlyZrTKXWsXpw2/j2svlw==' '-proj' '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/build/formal/small/jgproject/sessionLogs/session_0' '-init' '-hidden' '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/build/formal/small/jgproject/.tmp/.initCmds.tcl' '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/run_jasper.tcl' '-hidden' '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/build/formal/small/jgproject/.tmp/.postCmds.tcl'
+
+Any disclosure about the Cadence Design Systems software or its use
+model to any third party violates the written Non-Disclosure Agreement
+between Cadence Design Systems, Inc. and the customer.
+
+THIS SOFTWARE CONTAINS CONFIDENTIAL INFORMATION AND TRADE SECRETS OF
+CADENCE DESIGN SYSTEMS, INC. USE, DISCLOSURE, OR REPRODUCTION IS
+PROHIBITED WITHOUT THE PRIOR EXPRESS WRITTEN PERMISSION OF CADENCE
+DESIGN SYSTEMS, INC.
+
+Copyright (C) 2000-2024 Cadence Design Systems, Inc. All Rights
+Reserved.  Unpublished -- rights reserved under the copyright laws of
+the United States.
+
+This product includes software developed by others and redistributed
+according to license agreement. See doc/third_party_readme.txt for
+further details.
+
+RESTRICTED RIGHTS LEGEND
+
+Use, duplication, or disclosure by the Government is subject to
+restrictions as set forth in subparagraph (c) (1) (ii) of the Rights in
+Technical Data and Computer Software clause at DFARS 252.227-7013 or
+subparagraphs (c) (1) and (2) of Commercial Computer Software -- Restricted
+Rights at 48 CFR 52.227-19, as applicable.
+
+
+                          Cadence Design Systems, Inc.
+                          2655 Seely Avenue
+                          San Jose, CA 95134
+                          Phone: 408.943.1234
+
+For technical assistance visit http://support.cadence.com.
+
+Jasper Apps Analysis Session - /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/build/formal/small/jgproject/sessionLogs/session_0
+
+INFO: successfully checked out license "jasper_fao".
+INFO: reading configuration file "/home/grads/j/jesalpatel290/.config/cadence/jasper.conf".
+% # ICC_PROFILE selects a proof configuration. Run from a dedicated project directory.
+% # Jasper can execute startup Tcl with an empty [info script]. Make passes the
+% # source root explicitly because Jasper's working directory is the build directory.
+% if {[info exists ::env(ICC_ROOT)] && $::env(ICC_ROOT) ne ""} {
+    set icc [file normalize $::env(ICC_ROOT)]
+} elseif {[info script] ne ""} {
+    set icc [file dirname [file dirname [file normalize [info script]]]]
+} else {
+    set icc [pwd]
+}
+/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb
+% set here [file join $icc formal]
+/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal
+% set top icc_core_formal
+icc_core_formal
+% set sources [list [file join $icc rtl icc_read_coalescer.sv] \
+                  [file join $here icc_formal_scoreboard.sv] \
+                  [file join $here ${top}.sv]]
+/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_core_formal.sv
+% foreach source $sources {
+    if {![file isfile $source]} {
+        error "ICC source file '$source' is missing. Set ICC_ROOT to the directory containing rtl/ and formal/, or run make formal from that directory."
+    }
+}
+% 
+% set profile small
+small
+% if {[info exists ::env(ICC_PROFILE)]} { set profile $::env(ICC_PROFILE) }
+small
+% 
+% set params {}
+% switch -- $profile {
+    min {
+        set params {ENTRIES 1 READERS_PER_ENTRY 1 BYPASS_ENTRIES 1}
+    }
+    small {}
+    odd {
+        set params {ENTRIES 3 READERS_PER_ENTRY 3 BYPASS_ENTRIES 2}
+    }
+    rtl {
+        set params {ENTRIES 8 READERS_PER_ENTRY 4 BYPASS_ENTRIES 8 LINE_ADDR_W 32 DATA_W 512
+                    ATTR_W 4 SRC_W 2 TAG_W 8 COUNTER_W 32}
+    }
+    default {
+        error "Unknown ICC_PROFILE '$profile'. Choose min, small, odd, or rtl."
+    }
+}
+% 
+% set overrides {}
+% foreach {param value} $params { lappend overrides -parameter $param $value }
+% puts "ICC formal profile: $profile ($top) $params"
+ICC formal profile: small (icc_core_formal) 
+% clear -all
+INFO (IPF121): Cleared environment completely for new design analysis.
+% # Disable simulation-only $fatal blocks. SVA and the peer model provide the checks.
+% analyze -sv12 +define+SYNTHESIS {*}$sources
+[-- (VERI-1482)] Analyzing Verilog file '/opt/coe/cadence/JASPERGOLD240/lib/verilog/packages/std/std.sv' into library 'std'
+[-- (VERI-1482)] Analyzing Verilog file '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv'
+[-- (VERI-1482)] Analyzing Verilog file '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv'
+[-- (VERI-1482)] Analyzing Verilog file '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_core_formal.sv'
+% elaborate -top $top -disable_auto_bbox {*}$overrides
+INFO (ISW003): Top module name is "icc_core_formal".
+[INFO (HIER-8002)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_core_formal.sv(52): Disabling old hierarchical reference handler
+[INFO (VERI-1018)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(3): compiling module 'icc_read_coalescer:(LINE_ADDR_W=4,DATA_W=16,ATTR_W=2,TAG_W=5,ENTRIES=2,READERS_PER_ENTRY=2,BYPASS_ENTRIES=2,COUNTER_W=4)'
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(105): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(119): 3-bit index expression 'int '(mem_rsp_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(121): 4-bit index expression '(int '(mem_rsp_id) - ENTRIES)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(132): 4-bit index expression '(int '(reply_id) - ENTRIES)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(133): 4-bit index expression '(int '(reply_id) - ENTRIES)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(136): 3-bit index expression 'int '(reply_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(137): 3-bit index expression 'int '(reply_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(138): 3-bit index expression 'int '(reply_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(176): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(176): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(178): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(178): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(180): 32-bit index expression 'match_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(187): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(188): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(189): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(190): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(191): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(192): 32-bit index expression 'free_entry' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(196): 32-bit index expression 'free_bypass' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(197): 32-bit index expression 'free_bypass' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(198): 32-bit index expression 'free_bypass' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(218): 3-bit index expression 'int '(mem_rsp_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(220): 4-bit index expression '(int '(mem_rsp_id) - ENTRIES)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(228): 4-bit index expression '(int '(reply_id) - ENTRIES)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/rtl/icc_read_coalescer.sv(230): 3-bit index expression 'int '(reply_id)' is larger than the required 1 bits. This might lead to an out-of-bound access
+[INFO (VERI-1018)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(2): compiling module 'icc_formal_scoreboard'
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(140): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(141): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(152): 32-bit index expression 'returning_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(173): 32-bit index expression 'queued_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(174): 32-bit index expression 'queued_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(179): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(179): 2-bit index expression 'reader_total[match_slot]' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(179): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(180): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(180): 32-bit index expression 'match_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(184): 32-bit index expression 'allocation_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(185): 32-bit index expression 'allocation_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(186): 32-bit index expression 'allocation_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(187): 32-bit index expression 'allocation_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(188): 32-bit index expression 'allocation_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(197): 32-bit index expression 'returning_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(201): 32-bit index expression 'fill_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(226): 32-bit index expression 'queued_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(226): 32-bit index expression 'queued_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(235): 32-bit index expression 'returning_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(240): 2-bit index expression 'reply_index' is larger than the required 1 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(240): 32-bit index expression 'returning_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[WARN (VERI-9005)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_formal_scoreboard.sv(356): 32-bit index expression 'returning_slot' is larger than the required 2 bits. This might lead to an out-of-bound access
+[INFO (VERI-1018)] /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/icc_core_formal.sv(1): compiling module 'icc_core_formal'
+INFO (INL208): Elaboration synthesis summary:
+  Number of synthesized netlists          3 (0 packages)
+  Single run mode                         On
+  Pipeline                                On (3 pipelined netlists)
+  Late hierarchical reference connection  On
+  Number of analyzed Verilog modules      3 (3 synthesized)
+  Number of analyzed VHDL entities        0 (0 synthesized)
+INFO (INL003): Clearing all state information (assumes, stopats, and so forth).
+icc_core_formal
+[<embedded>] % clock clk
+[<embedded>] % reset -expression {reset}
+INFO (IPM031): Clearing proof results of all properties.
+INFO (IRS006): Current reset condition is "reset".
+[<embedded>] % 
+[<embedded>] % # ICC_SETUP_ONLY=1 loads the design for interactive property debugging.
+[<embedded>] % if {[info exists ::env(ICC_SETUP_ONLY)] && $::env(ICC_SETUP_ONLY) eq "1"} { return }
+[<embedded>] % set limit 15m
+15m
+[<embedded>] % if {[info exists ::env(ICC_PROVE_LIMIT)]} { set limit $::env(ICC_PROVE_LIMIT) }
+[<embedded>] % set_prove_time_limit $limit
+[<embedded>] % if {[info exists ::env(ICC_PROVE_PROPERTY)] && $::env(ICC_PROVE_PROPERTY) ne ""} {
+    puts "ICC formal target: $::env(ICC_PROVE_PROPERTY)"
+    prove -property [list $::env(ICC_PROVE_PROPERTY)]
+} else {
+    prove -all
+}
+Bcustom1: Custom engine code is hT3Nm7hPr1Vp3Di1Ra2USNIGL4JypRnLKLAdF6JAyuavO2JfGCiY9OZJhcAcOUnLx5xwNdhILGrAWX9s+z2WDkKwNR7tAfClBEjRFVQeq6DU54boFgEA
+Mpcustom2: Custom engine code is hT3NZbhP9fmY2AbBQnsjfOxn6c+6e6yL+/e8fZFmaQrnlgEA
+Ncustom3: Custom engine code is hT3Ng7hPPfiYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSl+CwjiTMAQA
+AMcustom4: Custom engine code is hT3Ng7hP/feYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSmmqwm7g9AQA
+INFO (IPF036): Starting proof on task: "<embedded>", 68 properties to prove with 0 already proven/unreachable
+INFO (IRS029): Starting reset analysis: phase 1 of 4.
+INFO (IRS030): Running reset analysis: phase 2 of 4.
+INFO (IRS031): Running reset analysis: phase 3 of 4.
+INFO (IRS020): Starting the reset analysis simulation with a limit of 100 iterations (phase 4 of 4).
+INFO (IRS024): Reset iterations 0 to 4 analyzed.
+INFO (IRS018): Reset analysis simulation executed for 3 iterations. Assigned values for 135 of 313 design flops, 0 of 0 design latches, 167 of 199 internal elements.
+INFO (IRS039): Reset analysis complete.
+INFO (IPF031): Settings used for proof thread 2:
+    orchestration                      = on
+    time_limit                         = 900s
+    per_property_time_limit            = 1s * 10 ^ scan
+    engine_mode                        = auto
+    proofgrid_per_engine_max_jobs      = 1
+    max engine jobs                    = auto
+    proofgrid_mode                     = local
+    proofgrid_restarts                 = 10
+AMcustom5: Custom engine code is hT3N1rhP11/52HrFRS21ROp2LOjVTgPvT8L8BGXHgLhaIuqtT4nARFjUqrBL+7pLmaTOzBepZW/Jm8SSrHDybSQtoNiO3y43wk+dEoWlsZizu97Fih6O6lPVG/LpWP5SsUPwlGagLNa1FKEFvwVXyX7//8prySbvSxIHXr5er+z4RAEA
+Ncustom6: Custom engine code is hT3OXrhPByJp3TrFSTLhUmMH4KVtJgmTCnNDF46yMXOKY48m4LS5nE7yBzFjA7kDuwO/GhGUpEPiky3p3wmPn3dJZHxFMsafSoObRzSC+tn7sEY0WbTdZ/FV4hL3MYH/b1CIUvXSWR4wqEoVLsmMOD4xIPT4lI1LO6ZCO7PnnWQuLwetnvKlrXx6wCW/A+x+enqslg1YPobi4wEF/EvbzOvcTYdJvl2s4H2yZg2b2ofAVN5WvhWk1HoBAA
+ADcustom7: Custom engine code is hT3Nv7hPv1752HrFRa2kROx2f/ECJeZB2AZsLdlO8VwmIuqtT4nIDFXclhg+O+o+DMmQCekbheGk0kK28laA9gaOFDXsQp29J3X615HY1IPHJWd6FUFvCHjO+p1k652b5JJvZlShNpGlGSXAiQe/mEAj6tEBAA
+Tricustom8: Custom engine code is hT3Nu7hPt1752DvFRa0kNDiyIV97VyejwM9C/jCLJjdPvusZONHY42VYUy0Q1ZotnhcVtNc56tJ5wbxv6V2+XpdsaSlHck5vfnbYjdwj1OECy9U+7oSQ0SZE3g5ayD+Phuh4odCJTjeKa2k4elM9ldQfkAEA
+Gcustom9: Custom engine code is hT3NibhPDfeYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncipMGcUXqAadachREE9F2PwhBUZUNw5kHnd4JdXkamORRgEA
+C2custom10: Custom engine code is hT3NirhPjfWYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncgkrYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuG86XYVV00BAA
+AGcustom11: Custom engine code is hT3NirhP/fmYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInnckcwYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuHEZnZByh0BAA
+Bcustom12: Custom engine code is hT3NjrhPDfiYQADBZnYcglOvK9PfWxFtenjIyBqfrgr7if/jL/yPOuK1BAflEcW0DxNH2eDIoezN2gxlQFg81RZtiWXh7aiTAidvAQA
+Ncustom13: Custom engine code is hT3NR7hPByFp3TrFSTLhUmMH4KWtJglTyV/c51BHEeZWamnJv767nE6PCak26bd3gf3XGN3rIRheufhDieCJQVISo+gNYUKhiUedBKGtsP/a18svAnlMJZudHxDFwK5ufsyoxsIyiAeSY2oi3tEuoDHr5gw42DFKAG3PqO3CEsl8Azzdt3pl5nGA1Ifv2H02eYsFzWb/nfp8PMb3F0krE/EgBcm8TD9Div8BAA
+Tricustom14: Custom engine code is hT3Nu7hP3fiYQADBZnYcglNHp9bfd7EOeniIqP/ji8sGLQu8yhsFO+wxJ+O+R0bU8g/IewXFomyos+viQnWc2xYNYmMqpo3i40O7DaZR7qfp4YqNx26KRvQ/qx0BAA
+2: Using multistage preprocessing
+2: Starting reduce
+2: Finished reduce in 0.002s
+2.0.PRE: Performing Proof Simplification...
+2.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.Hp: Proof Simplification Iteration 1	[0.00 s]
+2.0.PRE: A trace with 1 cycles was found. [0.00 s]
+INFO (IPF047): 2.0.PRE: The cover property "icc_core_formal.scoreboard.a_reset_blocks_handshakes:precondition1" was covered in 1 cycles in 0.00 s.
+INFO (IPF047): 2.0.PRE: The cover property "icc_core_formal.scoreboard.a_reset_clears_state:precondition1" was covered in 1 cycles in 0.00 s.
+INFO (IPF047): 2.0.PRE: The cover property "icc_core_formal.scoreboard.g_core_stats.a_reset_clears_counters:precondition1" was covered in 1 cycles in 0.00 s.
+2.0.Hp: Proof Simplification Iteration 2	[0.08 s]
+2.0.Hp: Proof Simplification Iteration 3	[0.08 s]
+2.0.Hp: Proof Simplification Iteration 4	[0.08 s]
+2.0.Hp: Proof Simplification Iteration 5	[0.08 s]
+2.0.Hp: Proof Simplification Iteration 6	[0.08 s]
+2.0.Hp: Proof Simplification Iteration 7	[0.09 s]
+2.0.PRE: Proof Simplification completed in 0.09 s
+2.0.Hp: Identified and disabled 3 duplicated targets.
+2: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+2: ============================= ProofGrid (v3) start =============================
+2: ProofGrid usable level: 64
+2: Initial ProofGrid level: 1
+2: ProofGrid is starting event handling
+2.0.Hp: Proofgrid shell started at 1023654@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2: ProofGrid usable level: 64
+2.0.Hp: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2: ProofGrid usable level: 64
+2.0.Hp: A proof was found: No trace exists. [0.01 s]
+INFO (IPF057): 2.0.Hp: The property "icc_core_formal.scoreboard.a_reset_blocks_handshakes" was proven in 0.00 s.
+2.0.Hp: Trace Attempt  1	[0.01 s]
+2.0.Hp: A trace with 1 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Hp: The cover property "icc_core_formal.scoreboard.c_leader" was covered in 1 cycles in 0.00 s.
+2: ProofGrid usable level: 62
+2: ProofGrid usable level: 62
+2: ProofGrid usable level: 62
+2.0.Ht: Proofgrid shell started at 1023670@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.Ht: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.Ht: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.Ht: Trace Attempt  1	[0.00 s]
+2.0.Ht: Trace Attempt  2	[0.00 s]
+2.0.Ht: A trace with 2 cycles was found. [0.00 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.env_request_holds_while_stalled:precondition1" was covered in 2 cycles in 0.00 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_command_payload:precondition1" was covered in 2 cycles in 0.00 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_command_id_owned_once:precondition1" was covered in 2 cycles in 0.00 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_stalled_command:precondition1" was covered in 2 cycles in 0.00 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_command_id_namespace:precondition1" was covered in 2 cycles in 0.00 s.
+2.0.Ht: A trace with 2 cycles was found. [0.00 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.env_memory_responds_to_one_command:precondition1" was covered in 2 cycles in 0.03 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_fill_has_reader_list:precondition1" was covered in 2 cycles in 0.03 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_command_replaced" was covered in 2 cycles in 0.03 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_zero_cycle_fill" was covered in 2 cycles in 0.03 s.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_core_stats.c_attribute_isolation" was covered in 2 cycles in 0.05 s.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_nonmergeable_same_key" was covered in 2 cycles in 0.08 s.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_merges.c_cross_src_merge" was covered in 2 cycles in 0.11 s.
+2: ProofGrid is temporarily paused because there are too many pending traces.
+2: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_merges.c_same_src_merge" was covered in 2 cycles in 0.13 s.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_merges.c_merge_while_command_stalled" was covered in 2 cycles in 0.16 s.
+2.0.Ht: A trace with 2 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_merges.c_merge_on_fill" was covered in 2 cycles in 0.17 s.
+2.0.Ht: Trace Attempt  3	[0.01 s]
+2.0.Ht: A trace with 3 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.env_memory_holds_stalled_response:precondition1" was covered in 3 cycles in 0.20 s.
+2.0.Ht: A trace with 3 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_id_reserved_during_fanout:precondition1" was covered in 3 cycles in 0.22 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_reply_payload:precondition1" was covered in 3 cycles in 0.22 s.
+2.0.Bm: Proofgrid shell started at 1023671@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.Mpcustom2: Proofgrid shell started at 1023672@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.Oh: Proofgrid shell started at 1023673@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2: ProofGrid is temporarily paused because there are too many pending traces.
+2: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.a_stalled_reply:precondition1" was covered in 3 cycles in 0.26 s.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_full_table_bypass" was covered in 3 cycles in 0.30 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_highest_tracked_id" was covered in 3 cycles in 0.30 s.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_reader_limit_bypass" was covered in 3 cycles in 0.31 s.
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_spare_entry.c_reader_limit_with_spare_entry" was covered in 3 cycles in 0.31 s.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_late_same_key_read" was covered in 3 cycles in 0.34 s.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_highest_bypass_id" was covered in 3 cycles in 0.35 s.
+2: ProofGrid is temporarily paused because there are too many pending traces.
+2: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_command_stall" was covered in 3 cycles in 0.45 s.
+2: ProofGrid usable level: 37
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.c_reset_queued" was covered in 3 cycles in 0.57 s.
+2.0.Ht: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 2.0.Ht: The cover property "icc_core_formal.scoreboard.g_merges.c_merge_with_full_table" was covered in 3 cycles in 0.58 s.
+2.0.Ht: Trace Attempt  4	[0.15 s]
+2.0.Bm: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.Mpcustom2: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.Oh: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.L: Proofgrid shell started at 1023675@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.N: Proofgrid shell started at 1023678@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.B: Proofgrid shell started at 1023683@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.AM: Proofgrid shell started at 1023688@n01-zeus.olympus.ece.tamu.edu(local) jg_1023579_n01-zeus.olympus.ece.tamu.edu_1
+2.0.Bm: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.Bm: Trace Attempt  1	[0.28 s]
+2.0.Bm: Trace Attempt  2	[0.28 s]
+2.0.Bm: Trace Attempt  3	[0.28 s]
+2.0.Mpcustom2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.Mpcustom2: Trace Attempt  1	[0.28 s]
+2.0.Mpcustom2: Trace Attempt  2	[0.29 s]
+2.0.Oh: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.L: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.N: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.B: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.AM: OS RSS memory limit : 4.88 GiB / 4.88 GiB
+2.0.L: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.L: Using trace diversification with seed 1 (0.05)
+2.0.L: Using LRU state removal heuristic
+2.0.L: Using states from traces to { (reset) }
+2.0.L: Trace Attempt  3	[0.06 s]
+2.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.N: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Validation of fixpoint was successful. Time = 0.00
+2.0.N: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 2.0.N: The property "icc_core_formal.scoreboard.a_reset_clears_state" was proven in 0.00 s.
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.B: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.B: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.AM: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.AM: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.AM: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.AM: Validation of fixpoint was successful. Time = 0.00
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.Bm: Trace Attempt  4	[0.35 s]
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.B: Trace Attempt  8	[0.06 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_reset_clears_state"	[0.00 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.a_command_payload:precondition1 (2) }
+2.0.L: Trace Attempt  3	[0.11 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_reset_queued (3) }
+2.0.Oh: bwd trail(1): 1 0.0114867s
+2.0.Oh: All properties either determined or skipped. [0.39 s]
+2.0.Oh: Exited with Success (@ 1.10 s)
+2.0.N: Trace Attempt  4	[0.07 s]
+2.0.N: Trace Attempt  4	[0.07 s]
+2.0.Bm: A trace with 4 cycles was found. [0.42 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.c_bypass_credit_recovery" was covered in 4 cycles in 0.00 s.
+2.0.Bm: A trace with 4 cycles was found. [0.42 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.c_out_of_order_fill" was covered in 4 cycles in 0.02 s.
+2: ProofGrid is temporarily paused because there are too many pending traces.
+2: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+2.0.Bm: A trace with 4 cycles was found. [0.43 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.c_reply_stall" was covered in 4 cycles in 0.06 s.
+2.0.Bm: A trace with 4 cycles was found. [0.43 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.c_fill_stall" was covered in 4 cycles in 0.10 s.
+2.0.Bm: A trace with 4 cycles was found. [0.43 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.c_reset_fanout" was covered in 4 cycles in 0.13 s.
+2: ProofGrid is temporarily paused because there are too many pending traces.
+2: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+2.0.Bm: A trace with 4 cycles was found. [0.44 s]
+INFO (IPF047): 2.0.Bm: The cover property "icc_core_formal.scoreboard.g_merges.c_maximum_fanout" was covered in 4 cycles in 0.14 s.
+2.0.Bm: Trace Attempt  5	[0.45 s]
+2.0.B: Trace Attempt  5	[0.13 s]
+2.0.Ht: Trace Attempt  5	[0.65 s]
+2.0.L: Trace Attempt  3	[0.24 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.g_merges.c_same_src_merge (4) }
+2.0.L: Trace Attempt  3	[0.25 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.env_memory_responds_to_one_command:precondition1 (5) }
+2.0.L: Trace Attempt  3	[0.34 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_reset_fanout (6) }
+2.0.L: Trace Attempt  3	[0.34 s]
+2.0.AM: Trace Attempt  5	[0.30 s]
+2.0.Mpcustom2: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_stalled_command" was proven in 0.23 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.g_core_stats.a_reset_clears_counters" was proven in 0.23 s.
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.g_merges.c_cross_src_merge (7) }
+2.0.Hp: Backjump considered with 3 new target(s) and 0 clause(s).
+2.0.Hp: Resumed at depth 2.
+2.0.L: Trace Attempt  3	[0.47 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.a_stalled_command:precondition1 (8) }
+2.0.N: Trace Attempt  5	[0.46 s]
+2.0.L: Trace Attempt  3	[0.58 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_highest_tracked_id (9) }
+2.0.L: Trace Attempt  3	[0.58 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.a_id_reserved_during_fanout:precondition1 (10) }
+2.0.N: Trace Attempt  5	[0.59 s]
+2.0.L: Trace Attempt  3	[0.68 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.env_memory_holds_stalled_response:precondition1 (11) }
+2.0.L: Trace Attempt  3	[0.69 s]
+2.0.Mpcustom2: Trace Attempt  3	[0.99 s]
+2.0.L: A trace with 13 cycles was found. [0.81 s]
+INFO (IPF047): 2.0.L: The cover property "icc_core_formal.scoreboard.c_id_reused" was covered in 13 cycles in 0.62 s.
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_full_table_bypass (12) }
+2.0.L: Trace Attempt  3	[0.85 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.a_stalled_reply:precondition1 (13) }
+2.0.L: Trace Attempt  3	[0.86 s]
+2.0.Mpcustom2: Trace Attempt  4	[1.17 s]
+2.0.Mpcustom2: Trace Attempt  5	[1.18 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_late_same_key_read (14) }
+2.0.L: Trace Attempt  3	[0.97 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.g_core_stats.c_attribute_isolation (15) }
+2.0.L: Trace Attempt  3	[0.98 s]
+2: ProofGrid usable level: 25
+2.0.Mpcustom2: Trace Attempt  3	[1.32 s]
+2.0.L: Using states from traces to { icc_core_formal.env_request_holds_while_stalled:precondition1 (16) }
+2.0.N: Per property time limit expired (1.00 s) [1.03 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[0.90 s].
+2.0.L: Trace Attempt  3	[1.09 s]
+2.0.L: A trace with 18 cycles was found. [1.10 s]
+INFO (IPF047): 2.0.L: The cover property "icc_core_formal.scoreboard.c_all_slots_busy" was covered in 18 cycles in 0.91 s.
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_all_slots_busy (17) }
+2.0.L: Trace Attempt  3	[1.10 s]
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[0.95 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  6	[0.39 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[0.98 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  4	[0.04 s]
+2.0.L: A trace with 19 cycles was found. [1.20 s]
+INFO (IPF047): 2.0.L: The cover property "icc_core_formal.scoreboard.g_merges.c_merge_with_no_free_slots" was covered in 18 cycles in 1.01 s.
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_nonmergeable_same_key (18) }
+2.0.L: Trace Attempt  3	[1.21 s]
+2.0.N: Trace Attempt  5	[0.16 s]
+2.0.N: Trace Attempt  5	[0.16 s]
+2.0.Mpcustom2: Trace Attempt  4	[1.56 s]
+2.0.AM: Trace Attempt  5	[0.18 s]
+2.0.L: Trace Attempt  4	[1.37 s]
+2.0.Mpcustom2: Trace Attempt  5	[1.72 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.c_bypass_credit_recovery (20) }
+2.0.L: Trace Attempt  3	[1.59 s]
+2.0.L: Trace Attempt  4	[1.60 s]
+2.0.L: Using states from traces to { icc_core_formal.scoreboard.g_merges.c_merge_on_fill (22) }
+2.0.L: Trace Attempt  3	[1.80 s]
+2.0.L: Trace Attempt  4	[1.81 s]
+2.0.Mpcustom2: Trace Attempt  3	[2.16 s]
+2.0.L: Trace Attempt  5	[1.96 s]
+2.0.N: Trace Attempt  6	[0.59 s]
+2.0.N: Per property time limit expired (1.00 s) [1.03 s]
+2: ProofGrid usable level: 23
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[1.00 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.B: Trace Attempt  7	[0.36 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[1.04 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  6	[0.57 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[1.08 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  5	[0.12 s]
+2.0.Hp: A proof was found: No trace exists. [3.29 s]
+INFO (IPF057): 2.0.Hp: The property "icc_core_formal.scoreboard.g_core_stats.a_command_accounting" was proven in 3.22 s.
+2.0.Hp: A proof was found: No trace exists. [3.29 s]
+INFO (IPF057): 2.0.Hp: The property "icc_core_formal.scoreboard.g_core_stats.a_reply_accounting" was proven in 3.22 s.
+2.0.N: Trace Attempt  5	[0.21 s]
+2.0.AM: Trace Attempt  5	[0.16 s]
+2.0.Mpcustom2: Trace Attempt  4	[2.74 s]
+2.0.Mpcustom2: Trace Attempt  5	[3.24 s]
+2: ProofGrid usable level: 21
+2.0.N: Trace Attempt  6	[0.61 s]
+2.0.N: Per property time limit expired (1.00 s) [1.04 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[1.03 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_reply_valid"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  6	[0.80 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[1.03 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_reply_valid"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  7	[0.37 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[1.07 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_reply_valid"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  2	[0.03 s]
+2.0.AM: Trace Attempt  3	[0.03 s]
+2.0.AM: Trace Attempt  4	[0.03 s]
+2.0.AM: Trace Attempt  5	[0.04 s]
+2.0.N: Trace Attempt  5	[0.12 s]
+2.0.Mpcustom2: Trace Attempt  3	[3.86 s]
+2.0.Mpcustom2: Trace Attempt  4	[4.48 s]
+2.0.N: Trace Attempt  7	[0.73 s]
+2.0.N: Per property time limit expired (1.00 s) [1.06 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_reply_valid"	[1.05 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_idle"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  6	[0.39 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_reply_valid"	[1.01 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_idle"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  7	[0.20 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_reply_valid"	[1.02 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_idle"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  2	[0.04 s]
+2.0.AM: Trace Attempt  3	[0.04 s]
+2.0.AM: Trace Attempt  4	[0.04 s]
+2.0.AM: Trace Attempt  5	[0.04 s]
+2.0.N: Trace Attempt  5	[0.09 s]
+2.0.Bm: Trace Attempt  7	[4.88 s]
+2.0.AM: Trace Attempt  7	[0.97 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.02 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_idle"	[1.02 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.01 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.N: Trace Attempt  7	[0.77 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_idle"	[1.05 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.B: Trace Attempt  8	[0.67 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_idle"	[1.07 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  4	[0.10 s]
+2.0.Mpcustom2: Trace Attempt  5	[5.73 s]
+2.0.AM: Trace Attempt  3	[0.19 s]
+2.0.N: Trace Attempt  5	[0.18 s]
+2.0.N: Trace Attempt  5	[0.18 s]
+2.0.AM: Trace Attempt  4	[0.21 s]
+2.0.AM: Trace Attempt  5	[0.38 s]
+2.0.AM: Trace Attempt  6	[0.67 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.02 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[1.03 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_id_namespace"	[0.00 s].
+2.0.B: Trace Attempt  7	[0.38 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[0.96 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_id_namespace"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  1	[0.01 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.AM: Trace Attempt  3	[0.02 s]
+2.0.AM: Trace Attempt  4	[0.02 s]
+2.0.N: Trace Attempt  6	[0.75 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[1.04 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_id_namespace"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.15 s]
+2.0.N: Trace Attempt  5	[0.13 s]
+2.0.N: Trace Attempt  5	[0.13 s]
+2.0.Mpcustom2: Trace Attempt  3	[7.13 s]
+2.0.AM: Trace Attempt  6	[0.57 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.05 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_id_namespace"	[1.05 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_id_owned_once"	[0.00 s].
+2.0.N: Trace Attempt  6	[0.83 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_id_namespace"	[1.02 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_id_owned_once"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.B: Trace Attempt  8	[0.94 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_id_namespace"	[1.06 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_id_owned_once"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt  1	[0.04 s]
+2.0.AM: Trace Attempt  2	[0.04 s]
+2.0.AM: Trace Attempt  3	[0.04 s]
+2.0.AM: Trace Attempt  4	[0.04 s]
+2.0.AM: Trace Attempt  5	[0.04 s]
+2.0.Mpcustom2: Trace Attempt  4	[7.89 s]
+2.0.AM: Trace Attempt  8	[0.53 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.01 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_id_owned_once"	[1.01 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.01 s]
+2.0.AM: Trace Attempt  4	[0.03 s]
+2.0.B: Trace Attempt 10	[0.56 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_id_owned_once"	[1.04 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt 10	[0.77 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_id_owned_once"	[1.08 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.09 s]
+2.0.AM: Trace Attempt  5	[0.19 s]
+2.0.Ht: Trace Attempt  7	[9.63 s]
+2.0.Mpcustom2: Trace Attempt  5	[9.54 s]
+2.0.N: Trace Attempt  6	[0.38 s]
+2.0.N: Per property time limit expired (1.00 s) [1.00 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[0.99 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.01 s]
+2.0.N: Trace Attempt  4	[0.02 s]
+2.0.AM: Trace Attempt  6	[0.47 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[1.11 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.B: Trace Attempt  7	[0.32 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_id_reserved_during_fanout"	[1.09 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  4	[0.16 s]
+2.0.N: Trace Attempt  5	[0.17 s]
+2.0.AM: Trace Attempt  5	[0.14 s]
+2.0.L: Trace Attempt  7	[9.67 s]
+2.0.N: Trace Attempt  5	[0.27 s]
+2.0.N: Trace Attempt  6	[0.97 s]
+2.0.N: Per property time limit expired (1.00 s) [1.05 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[1.06 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  6	[0.62 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[1.06 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  7	[0.55 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_fill_has_reader_list"	[1.05 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.06 s]
+2.0.B: Trace Attempt  5	[0.10 s]
+2.0.N: Trace Attempt  5	[0.19 s]
+2.0.AM: Trace Attempt  4	[0.27 s]
+2.0.N: Trace Attempt  5	[0.31 s]
+2.0.AM: Trace Attempt  5	[0.53 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.07 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[1.06 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_stalled_reply"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  6	[0.94 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[1.11 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_stalled_reply"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.B: Trace Attempt  7	[0.64 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[1.11 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_stalled_reply"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.17 s]
+2.0.AM: Trace Attempt  1	[0.68 s]
+2.0.AM: Trace Attempt  2	[0.68 s]
+2.0.AM: Trace Attempt  3	[0.68 s]
+2.0.AM: Trace Attempt  4	[0.68 s]
+2.0.AM: Trace Attempt  5	[0.81 s]
+2.0.AM: Validation of fixpoint was successful. Time = 0.00
+2.0.AM: Trace Attempt  7	[0.85 s]
+2.0.AM: A proof was found: No trace exists. [0.94 s]
+INFO (IPF057): 2.0.AM: The property "icc_core_formal.scoreboard.a_stalled_reply" was proven in 0.94 s.
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_stalled_reply"	[0.94 s].
+2.0.Bm: Trace Attempt  8	[12.86 s]
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_visible_counters"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt 15	[0.81 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_stalled_reply"	[0.96 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_visible_counters"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.02 s]
+2.0.AM: Trace Attempt  5	[0.07 s]
+2.0.B: Trace Attempt 16	[0.86 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_stalled_reply"	[1.03 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_visible_counters"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.14 s]
+2.0.N: Trace Attempt  5	[0.17 s]
+2: ProofGrid usable level: 20
+2.0.Mpcustom2: Trace Attempt 10	[13.75 s]
+2.0.N: Trace Attempt  6	[0.73 s]
+2.0.N: Per property time limit expired (1.00 s) [1.04 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_visible_counters"	[1.04 s].
+2.0.AM: Trace Attempt  6	[0.53 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_visible_counters"	[1.04 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  3	[0.03 s]
+2.0.B: Trace Attempt  7	[0.51 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_visible_counters"	[1.02 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.11 s]
+2.0.N: Trace Attempt  5	[0.19 s]
+2.0.AM: Trace Attempt  4	[0.22 s]
+2.0.AM: Trace Attempt  5	[0.39 s]
+2.0.AM: Trace Attempt  6	[0.90 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.02 s]
+2.0.N: Trace Attempt  6	[0.67 s]
+2.0.N: Per property time limit expired (1.00 s) [1.02 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[1.01 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[1.06 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  7	[0.38 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters"	[0.99 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.06 s]
+2.0.Mpcustom2: Trace Attempt  3	[15.38 s]
+2.0.Mpcustom2: Trace Attempt  4	[15.95 s]
+2.0.AM: Trace Attempt  7	[0.58 s]
+2.0.AM: Per property time limit expired (1.00 s) [1.01 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[1.01 s].
+2.0.B: Trace Attempt  8	[0.59 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[1.02 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  7	[0.75 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters"	[1.07 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.N: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.12 s]
+2.0.N: Trace Attempt  5	[0.14 s]
+2.0.N: Trace Attempt  5	[0.24 s]
+2.0.N: Trace Attempt  6	[0.93 s]
+2.0.N: Per property time limit expired (1.00 s) [1.00 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[0.99 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  7	[0.91 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[1.03 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt  3	[0.02 s]
+2.0.AM: Trace Attempt  6	[0.80 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists"	[1.06 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  1	[0.02 s]
+2.0.AM: Trace Attempt  2	[0.03 s]
+2.0.AM: Trace Attempt  3	[0.03 s]
+2.0.AM: Trace Attempt  5	[0.04 s]
+2.0.N: Trace Attempt  4	[0.17 s]
+2.0.N: Trace Attempt  4	[0.17 s]
+2.0.N: Trace Attempt  5	[0.17 s]
+2.0.N: Trace Attempt  1	[0.17 s]
+2.0.N: Trace Attempt  2	[0.17 s]
+2.0.N: Trace Attempt  3	[0.18 s]
+2.0.N: Trace Attempt  5	[0.18 s]
+2.0.Mpcustom2: Trace Attempt  5	[17.22 s]
+2.0.AM: Trace Attempt  1	[0.17 s]
+2.0.AM: Trace Attempt  2	[0.17 s]
+2.0.AM: Trace Attempt  3	[0.17 s]
+2.0.AM: Trace Attempt  5	[0.17 s]
+2.0.B: Trace Attempt 22	[0.73 s]
+2.0.B: Per property time limit expired (1.00 s) [1.01 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[1.00 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.01 s]
+2.0.B: Trace Attempt  4	[0.02 s]
+2.0.N: Trace Attempt 21	[0.82 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[1.05 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt  1	[0.01 s]
+2.0.N: Trace Attempt  2	[0.01 s]
+2.0.N: Trace Attempt  3	[0.01 s]
+2.0.N: Trace Attempt  5	[0.01 s]
+2.0.B: Trace Attempt  5	[0.06 s]
+2.0.AM: Trace Attempt 20	[0.72 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[1.14 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  1	[0.02 s]
+2.0.AM: Trace Attempt  2	[0.02 s]
+2.0.AM: Trace Attempt  3	[0.02 s]
+2.0.AM: Trace Attempt  5	[0.04 s]
+2.0.AM: Trace Attempt  1	[0.30 s]
+2.0.AM: Trace Attempt  2	[0.30 s]
+2.0.AM: Trace Attempt  3	[0.30 s]
+2.0.AM: Trace Attempt  5	[0.30 s]
+2.0.B: Trace Attempt 23	[0.80 s]
+2.0.B: Per property time limit expired (1.00 s) [1.03 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[1.03 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt 23	[0.96 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[1.09 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt 21	[0.62 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.98 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.02 s]
+2.0.AM: Trace Attempt  2	[0.02 s]
+2.0.AM: Trace Attempt  3	[0.02 s]
+2.0.AM: Trace Attempt  4	[0.02 s]
+2.0.AM: Trace Attempt  5	[0.02 s]
+2.0.AM: Trace Attempt  1	[0.03 s]
+2.0.AM: Trace Attempt  2	[0.03 s]
+2.0.AM: Trace Attempt  3	[0.03 s]
+2.0.AM: Trace Attempt  5	[0.03 s]
+2.0.N: Trace Attempt 16	[0.71 s]
+2.0.N: Per property time limit expired (1.00 s) [1.04 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[1.03 s].
+2.0.B: Trace Attempt 17	[0.98 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[1.13 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain:precondition1"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain:precondition1"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt 12	[0.00 s]
+2.0.N: A trace with 12 cycles was found. [0.01 s]
+INFO (IPF047): 2.0.N: The cover property "icc_core_formal.scoreboard.a_bounded_drain:precondition1" was covered in 12 cycles in 0.00 s.
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain:precondition1"	[0.04 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.00 s].
+2.0.N: Trace Attempt  1	[0.00 s]
+2.0.N: Trace Attempt  2	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  3	[0.00 s]
+2.0.N: Trace Attempt  4	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt 16	[1.04 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[1.08 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.00 s].
+2.0.B: Trace Attempt  9	[0.01 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain:precondition1"	[0.12 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  1	[0.12 s]
+2.0.AM: Trace Attempt  2	[0.12 s]
+2.0.AM: Trace Attempt  3	[0.12 s]
+2.0.AM: Trace Attempt  4	[0.12 s]
+2.0.AM: Trace Attempt  5	[0.12 s]
+2.0.N: Trace Attempt 16	[0.21 s]
+2.0.N: A trace with 16 cycles was found. [0.22 s]
+INFO (IPF047): 2.0.N: The cover property "icc_core_formal.scoreboard.c_drain_all_slots" was covered in 16 cycles in 0.21 s.
+INFO (IPF047): 2.0.N: The cover property "icc_core_formal.scoreboard.c_all_slots_busy" was covered in 5 cycles in 0.21 s by the incidental trace "icc_core_formal.scoreboard.c_drain_all_slots".
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.29 s].
+2.0.B: Trace Attempt 10	[0.06 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.22 s].
+2.0.AM: Trace Attempt 15	[0.21 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.c_drain_all_slots"	[0.28 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.01 s]
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_request_admission"	[0.00 s].
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.B: Trace Attempt  5	[0.11 s]
+2.0.AM: Trace Attempt  5	[0.33 s]
+2: ProofGrid usable level: 18
+2.0.Ht: Trace Attempt  8	[21.68 s]
+2.0.Mpcustom2: Trace Attempt  7	[22.23 s]
+2.0.Hp: Trace Attempt  2	[23.77 s]
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Hp: Trace Attempt  3	[23.78 s]
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Hp: Trace Attempt  4	[23.78 s]
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Hp: Trace Attempt  5	[23.78 s]
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Hp: Backjump considered with 1 new target(s) and 29 clause(s).
+2.0.Mpcustom2: Trace Attempt 11	[27.25 s]
+2.0.AM: Trace Attempt  7	[6.89 s]
+2.0.Mpcustom2: Validation of fixpoint was successful. Time = 0.01
+2.0.Mpcustom2: Trace Attempt 14	[28.62 s]
+2.0.Mpcustom2: A proof was found: No trace exists. [28.62 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_command_id_owned_once" was proven in 28.28 s.
+2.0.B: Trace Attempt  8	[8.42 s]
+2: ProofGrid usable level: 17
+2.0.L: Trace Attempt  8	[29.18 s]
+2.0.N: Trace Attempt  7	[8.92 s]
+2.0.Mpcustom2: Trace Attempt  4	[30.25 s]
+2.0.B: Per property time limit expired (10.00 s) [10.06 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[9.99 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[10.02 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.03 s]
+2.0.AM: Trace Attempt  2	[0.03 s]
+2.0.AM: Trace Attempt  3	[0.03 s]
+2.0.AM: Trace Attempt  4	[0.03 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_request_admission"	[10.08 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_valid"	[0.00 s].
+2.0.AM: Trace Attempt  5	[0.13 s]
+2.0.Mpcustom2: Trace Attempt  5	[31.29 s]
+2.0.Bm: Trace Attempt  9	[33.33 s]
+2.0.Mpcustom2: Trace Attempt 11	[35.69 s]
+2.0.B: Trace Attempt  9	[5.43 s]
+2.0.AM: Trace Attempt  8	[6.38 s]
+2.0.Ht: Trace Attempt  9	[38.46 s]
+2.0.Bm: Trace Attempt 10	[40.19 s]
+2.0.Mpcustom2: Trace Attempt 15	[40.22 s]
+2.0.B: Per property time limit expired (10.00 s) [10.05 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[10.04 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt  7	[1.87 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[9.99 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_valid"	[10.13 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_fill_admission"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.AM: Trace Attempt  3	[0.14 s]
+2.0.AM: Trace Attempt  4	[0.14 s]
+2.0.AM: Trace Attempt  5	[0.29 s]
+2.0.N: Trace Attempt  1	[2.65 s]
+2.0.N: Trace Attempt  2	[2.65 s]
+2.0.N: Trace Attempt  3	[2.65 s]
+2.0.N: Trace Attempt  4	[2.73 s]
+2.0.Mpcustom2: Validation of fixpoint was successful. Time = 0.04
+2.0.Mpcustom2: Trace Attempt 16	[41.97 s]
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_request_admission" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_command_valid" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_fill_admission" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_reply_valid" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_idle" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_command_id_namespace" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_id_reserved_during_fanout" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_fill_has_reader_list" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_visible_counters" was proven in 43.14 s.
+2.0.Mpcustom2: A proof was found: No trace exists. [42.45 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.g_core_stats.a_completion_counters" was proven in 43.14 s.
+2.0.B: Trace Attempt  8	[1.54 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[2.98 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.01 s]
+2.0.B: Trace Attempt  2	[0.03 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[3.03 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.B: Trace Attempt  3	[0.06 s]
+2.0.AM: Trace Attempt  7	[2.18 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_fill_admission"	[3.03 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_command_payload"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.05 s]
+2.0.B: Trace Attempt  4	[0.24 s]
+2.0.B: Trace Attempt  5	[0.24 s]
+2.0.AM: Trace Attempt  4	[0.18 s]
+2.0.AM: Trace Attempt  5	[0.38 s]
+2.0.Mpcustom2: A proof was found: No trace exists. [44.24 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_command_payload" was proven in 43.86 s.
+2: ProofGrid usable level: 6
+2.0.Mpcustom2: A proof was found: No trace exists. [44.24 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.g_core_stats.a_allocation_counters" was proven in 43.86 s.
+2.0.N: Trace Attempt  7	[0.51 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[0.67 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.N: Trace Attempt  5	[0.00 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[0.64 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.AM: Trace Attempt  3	[0.01 s]
+2.0.B: Trace Attempt 11	[0.64 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_command_payload"	[0.86 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_reply_payload"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.01 s]
+2.0.Mpcustom2: Trace Attempt  4	[44.51 s]
+2.0.B: Trace Attempt  5	[0.08 s]
+2.0.AM: Trace Attempt  4	[0.42 s]
+2.0.Bm: Trace Attempt 11	[44.85 s]
+2.0.AM: Trace Attempt  5	[0.72 s]
+2.0.Hp: Backjump considered with 14 new target(s) and 458 clause(s).
+2: ProofGrid usable level: 5
+2.0.Mpcustom2: A proof was found: No trace exists. [44.24 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists" was proven in 45.02 s.
+2.0.Mpcustom2: Trace Attempt  5	[45.49 s]
+2.0.Hp: Backjump considered with 15 new target(s) and 458 clause(s).
+2.0.Hp: Returned to depth 2.
+2: ProofGrid usable level: 4
+2.0.N: Trace Attempt 13	[4.10 s]
+2.0.Bm: Trace Attempt 14	[49.34 s]
+2.0.N: Trace Attempt  1	[5.19 s]
+2.0.N: Trace Attempt  2	[5.22 s]
+2.0.N: Trace Attempt  3	[5.29 s]
+2.0.N: Trace Attempt  4	[5.49 s]
+2.0.Mpcustom2: Trace Attempt  4	[49.88 s]
+2.0.Mpcustom2: Trace Attempt  5	[50.53 s]
+2.0.B: Trace Attempt 10	[6.18 s]
+2.0.N: Trace Attempt  5	[7.03 s]
+2.0.AM: Trace Attempt  8	[9.95 s]
+2.0.N: Trace Attempt  6	[8.69 s]
+2.0.N: Per property time limit expired (10.00 s) [10.03 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[10.02 s].
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[9.92 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_reply_payload"	[10.03 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.AM: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt  1	[0.01 s]
+2.0.AM: Trace Attempt  2	[0.01 s]
+2.0.AM: Trace Attempt  3	[0.01 s]
+2.0.AM: Trace Attempt  5	[0.01 s]
+2.0.N: Trace Attempt 18	[0.03 s]
+2.0.Ht: Trace Attempt 10	[54.62 s]
+2.0.AM: Trace Attempt  1	[0.19 s]
+2.0.AM: Trace Attempt  2	[0.19 s]
+2.0.AM: Trace Attempt  3	[0.19 s]
+2.0.AM: Trace Attempt  5	[0.19 s]
+2.0.Mpcustom2: Trace Attempt  5	[55.75 s]
+2.0.N: Trace Attempt  1	[2.07 s]
+2.0.AM: Trace Attempt  1	[2.09 s]
+2.0.AM: Trace Attempt  2	[2.11 s]
+2.0.AM: Trace Attempt  3	[2.11 s]
+2.0.AM: Trace Attempt  5	[2.11 s]
+2.0.N: Trace Attempt  2	[2.14 s]
+2.0.N: Trace Attempt  3	[2.14 s]
+2.0.N: Trace Attempt  5	[2.14 s]
+2.0.N: Trace Attempt  1	[5.46 s]
+2.0.N: Trace Attempt  2	[5.46 s]
+2.0.N: Trace Attempt  3	[5.46 s]
+2.0.N: Trace Attempt  5	[5.48 s]
+2.0.Ht: Trace Attempt 11	[60.89 s]
+2.0.AM: Trace Attempt 24	[7.29 s]
+2.0.Mpcustom2: Trace Attempt  8	[62.72 s]
+2.0.B: Trace Attempt 23	[8.53 s]
+2.0.N: Trace Attempt 23	[9.67 s]
+2.0.N: Per property time limit expired (10.00 s) [10.00 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[10.00 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[10.04 s].
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt 25	[8.67 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap"	[10.07 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.AM: Trace Attempt  5	[0.01 s]
+2.0.AM: Trace Attempt  1	[0.02 s]
+2.0.AM: Trace Attempt  2	[0.02 s]
+2.0.AM: Trace Attempt  3	[0.02 s]
+2.0.AM: Trace Attempt  5	[0.02 s]
+2.0.AM: Trace Attempt  1	[0.24 s]
+2.0.AM: Trace Attempt  2	[0.24 s]
+2.0.AM: Trace Attempt  3	[0.24 s]
+2.0.AM: Trace Attempt  5	[0.24 s]
+2.0.Bm: Trace Attempt 15	[65.61 s]
+2.0.Mpcustom2: Trace Attempt 17	[65.21 s]
+2.0.Mpcustom2: A trace with 34 cycles was found. [66.63 s]
+INFO (IPF047): 2.0.Mpcustom2: The cover property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap" was covered in 34 cycles in 66.17 s.
+INFO (IPF047): 2.0.Mpcustom2: The cover property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap" was covered in 34 cycles in 66.17 s.
+INFO (IPF047): 2.0.Mpcustom2: The cover property "icc_core_formal.scoreboard.c_id_reused" was covered in 5 cycles in 66.17 s.
+2.0.B: Trace Attempt 24	[1.63 s]
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[2.22 s].
+2.0.N: Trace Attempt 26	[1.40 s]
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[2.27 s].
+2.0.N: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.N: Trace Attempt 14	[0.00 s]
+2.0.B: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.B: Trace Attempt  1	[0.00 s]
+2.0.B: Trace Attempt  2	[0.00 s]
+2.0.B: Trace Attempt  3	[0.00 s]
+2.0.B: Trace Attempt  4	[0.00 s]
+2.0.B: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt 23	[1.95 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap"	[2.28 s].
+2.0.AM: Starting proof for property "icc_core_formal.scoreboard.a_bounded_drain"	[0.00 s].
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  4	[0.00 s]
+2.0.AM: Trace Attempt  5	[0.00 s]
+2.0.AM: Trace Attempt  1	[0.00 s]
+2.0.AM: Trace Attempt  2	[0.00 s]
+2.0.AM: Trace Attempt  3	[0.00 s]
+2.0.AM: Trace Attempt  5	[0.00 s]
+2: ProofGrid usable level: 2
+2.0.Mpcustom2: Trace Attempt 18	[67.38 s]
+2.0.Mpcustom2: Validation of fixpoint was successful. Time = 0.03
+2.0.Mpcustom2: A proof was found: No trace exists. [67.44 s]
+INFO (IPF057): 2.0.Mpcustom2: The property "icc_core_formal.scoreboard.a_reply_payload" was proven in 67.52 s.
+2.0.Hp: Backjump considered with 1 new target(s) and 229 clause(s).
+2: ProofGrid usable level: 1
+2.0.L: Trace Attempt  9	[70.17 s]
+2.0.Bm: Trace Attempt 19	[70.45 s]
+2.0.N: Trace Attempt  1	[3.95 s]
+2.0.N: Trace Attempt  2	[3.95 s]
+2.0.N: Trace Attempt  3	[3.95 s]
+2.0.N: Trace Attempt  4	[3.95 s]
+2.0.N: Trace Attempt  5	[3.96 s]
+2.0.B: Trace Attempt 18	[4.16 s]
+2.0.Hp: Trace Attempt  9	[72.48 s]
+2.0.Mpcustom2: Trace Attempt 10	[72.16 s]
+2.0.AM: Trace Attempt  1	[7.17 s]
+2.0.AM: Trace Attempt  2	[7.18 s]
+2.0.AM: Trace Attempt  3	[7.19 s]
+2.0.AM: Trace Attempt  4	[7.25 s]
+2.0.AM: Trace Attempt  5	[7.38 s]
+2.0.N: Validation of fixpoint was successful. Time = 0.01
+2.0.N: Trace Attempt 15	[7.76 s]
+2.0.N: A proof was found: No trace exists. [8.09 s]
+INFO (IPF057): 2.0.N: The property "icc_core_formal.scoreboard.a_bounded_drain" was proven in 8.08 s.
+2.0.N: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[8.08 s].
+INFO (IPF144): 2: Initiating shutdown of proof [75.45 s]
+2.0.Ht: Interrupted (multi)
+2.0.Ht: All properties determined. [0.00 s]
+2.0.N: All properties determined. [8.10 s]
+2.0.Ht: Exited with Success (@ 75.47 s)
+2: ProofGrid usable level: 0
+2.0.N: Exited with Success (@ 75.47 s)
+2: ProofGrid usable level: 0
+2.0.L: All properties determined. [74.50 s]
+2.0.L: Exited with Success (@ 75.47 s)
+2.0.Bm: All properties determined. [74.78 s]
+2.0.Bm: Exited with Success (@ 75.49 s)
+2.0.Hp: Interrupted (multi)
+2.0.Hp: Trace Attempt 19	[72.54 s]
+2.0.Hp: All properties determined. [0.00 s]
+2.0.AM: Trace Attempt  8	[7.60 s]
+2.0.AM: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[8.06 s].
+2.0.AM: All properties determined. [8.06 s]
+2.0.AM: Exited with Success (@ 75.51 s)
+2.0.B: Stopped processing property "icc_core_formal.scoreboard.a_bounded_drain"	[8.13 s].
+2.0.B: All properties determined. [8.14 s]
+2.0.B: Exited with Success (@ 75.52 s)
+2.0.Mpcustom2: Trace Attempt 10	[74.07 s]
+2.0.Mpcustom2: All properties determined. [0.00 s]
+2.0.Mpcustom2: Exited with Success (@ 75.56 s)
+2.0.Hp: Exited with Success (@ 75.57 s)
+2: --------------------------------------------------------------
+ProofGrid Summary (utilization 99.06 %)
+--------------------------------------------------------------
+     engines started                               :     9
+     engine jobs started                           :     9
+
+    Time in state (seconds)
+    --------------------------------------------
+               Pending     Running        Dead
+    --------------------------------------------
+    min           0.00        0.00        0.00
+    mean          0.63       66.38        0.00
+    median        0.70       74.50        0.00
+    max           0.82       75.44        0.00
+    sum           5.69      597.40        0.00
+
+    Data read    : 324.83 kiB
+    Data written : 103.03 kiB
+
+2: ProofGrid usable level: 0
+2: All pending notifications were processed.
+INFO (IPF059): 2: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 68
+                 assertions                   : 23
+                  - proven                    : 23 (100%)
+                  - bounded_proven (user)     : 0 (0%)
+                  - bounded_proven (auto)     : 0 (0%)
+                  - marked_proven             : 0 (0%)
+                  - cex                       : 0 (0%)
+                  - ar_cex                    : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+                 covers                       : 45
+                  - unreachable               : 0 (0%)
+                  - bounded_unreachable (user): 0 (0%)
+                  - covered                   : 45 (100%)
+                  - ar_covered                : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+determined
+[<embedded>] % report -results -force -file [file join [pwd] icc_${profile}.rpt]
+[<embedded>] % foreach property [get_property_list -include {type assert status undetermined}] {
+    puts "ICC undetermined assertion: $property"
+}
+WARNING (WPM042): No properties matched the specified filters.
+[<embedded>] % exit -force
+INFO (IPL005): Received request to exit from the console.
+INFO (IPL014): Waiting for the Tcl-thread to exit.
+INFO: Waiting for proof threads to stop...
+INFO: Proof threads stopped.
+INFO (IPL018): The peak resident set memory use for this session was 0.756 GB.
+INFO (IPL015): The Tcl-thread exited with status 0.
+INFO (IPL016): Exiting the analysis session with status 0.

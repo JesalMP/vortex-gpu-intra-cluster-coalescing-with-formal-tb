@@ -1,0 +1,65 @@
+2026-12-07 18:50:49.288444 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.288478 (1010093) main____ INFO    Jasper version info
+2026-12-07 18:50:49.288482 (1010093) main____ INFO      tool      : Jasper 2024.09
+2026-12-07 18:50:49.288486 (1010093) main____ INFO      version   : 2024.09 FCS 64 bits
+2026-12-07 18:50:49.288489 (1010093) main____ INFO      build date: 2024.09.26 14:35:17 UTC
+2026-12-07 18:50:49.288491 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.288493 (1010093) main____ INFO    Runtime info:
+2026-12-07 18:50:49.288496 (1010093) main____ INFO      platform  : Linux 4.18.0-553.191.1.el8_10.x86_64 x86_64
+2026-12-07 18:50:49.288500 (1010093) main____ INFO      hostname  : n01-zeus.olympus.ece.tamu.edu
+2026-12-07 18:50:49.288504 (1010093) main____ INFO      pid       : 1010093
+2026-12-07 18:50:49.288506 (1010093) main____ INFO      arguments : '-style' 'windows' '-batch' '/home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/formal/run_jasper.tcl'
+2026-12-07 18:50:49.288509 (1010093) main____ INFO      locale    : UTF-8
+2026-12-07 18:50:49.288511 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.288513 (1010093) main____ INFO    System resource limits info:
+2026-12-07 18:50:49.288517 (1010093) main____ INFO      virtual memory: unlimited
+2026-12-07 18:50:49.288520 (1010093) main____ INFO      cpu time      : unlimited
+2026-12-07 18:50:49.288525 (1010093) main____ INFO      processes     : 4127055
+2026-12-07 18:50:49.288528 (1010093) main____ INFO      stack size    : unlimited
+2026-12-07 18:50:49.288531 (1010093) main____ INFO      core file size: unlimited
+2026-12-07 18:50:49.288534 (1010093) main____ INFO      open files    : 131072
+2026-12-07 18:50:49.288538 (1010093) main____ INFO      file size     : unlimited
+2026-12-07 18:50:49.288540 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.288542 (1010093) main____ INFO    Memory statistics:
+2026-12-07 18:50:49.288545 (1010093) main____ INFO      total physical memory  : 1056568196 kB
+2026-12-07 18:50:49.288548 (1010093) main____ INFO      free physical memory   : 966320164 kB
+2026-12-07 18:50:49.288551 (1010093) main____ INFO      committed address space: 14698520 kB
+2026-12-07 18:50:49.288553 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.289400 (1010093) main____ INFO    Important environment variables:
+2026-12-07 18:50:49.289410 (1010093) main____ INFO      CDS_INST_DIR       : '/opt/coe/cadence/VMANAGER'
+2026-12-07 18:50:49.289413 (1010093) main____ INFO      CDS_LIC_FILE       : '5280@coe-vtls2.engr.tamu.edu'
+2026-12-07 18:50:49.289416 (1010093) main____ INFO      CDS_ROOT           : '/opt/coe/cadence/VMANAGER'
+2026-12-07 18:50:49.289419 (1010093) main____ INFO      CDS_SITE           : 'localhost'
+2026-12-07 18:50:49.289422 (1010093) main____ INFO      DISPLAY            : 'localhost:77.0'
+2026-12-07 18:50:49.289425 (1010093) main____ INFO      JASPER_CPU_CHECK   : '1'
+2026-12-07 18:50:49.289428 (1010093) main____ INFO      JASPER_INSTALL_DIR : '/opt/coe/cadence/JASPERGOLD240'
+2026-12-07 18:50:49.289430 (1010093) main____ INFO      JASPER_KERNEL_CHECK: '1'
+2026-12-07 18:50:49.289433 (1010093) main____ INFO      JASPER_OS_CHECK    : '1'
+2026-12-07 18:50:49.289436 (1010093) main____ INFO      JASPER_PLATFORM    : 'Linux64'
+2026-12-07 18:50:49.289439 (1010093) main____ INFO      LANG               : 'C.UTF-8'
+2026-12-07 18:50:49.289441 (1010093) main____ INFO      TMPDIR             : '/tmp'
+2026-12-07 18:50:49.289444 (1010093) main____ INFO    ----------------------------------------
+2026-12-07 18:50:49.290040 (1010093) lic_core INFO    Initializing license system ...
+2026-12-07 18:50:49.290977 (1010093) lic_core INFO    ... license system initialized.
+2026-12-07 18:50:49.305135 (1010093) lic__man INFO    Claim 'fpv' for <ui>.
+2026-12-07 18:50:49.305158 (1010093) lic_core INFO    (1) checking out 'jasper_fpv' ...
+2026-12-07 18:50:49.314978 (1010093) lic_core INFO    ... (1) checkout failed (error: -5) ("FLEXnet ERROR(-5, 0, 0): No such feature exists.")
+2026-12-07 18:50:49.314996 (1010093) lic_core INFO    (2) checking out 'jasper_fao' ...
+2026-12-07 18:50:49.324479 (1010093) lic_core INFO    ... (2) checkout succeeded
+2026-12-07 18:50:49.342892 (1010093) session_ INFO    Starting analysis session with session id 'session_0' (launcher: <local>) ...
+2026-12-07 18:50:49.344943 (1010093) session_ INFO    Analysis session with session id 'session_0' started (pid: 1010123)
+2026-12-07 18:50:49.951202 (1010093) session_ INFO    Analysis session 'session_0' connected to the console (host: 127.0.0.1:60294)
+2026-12-07 18:50:50.199465 (1010093) main____ INFO    Releasing console memory by request of analysis session 'session_0'.
+2026-12-07 18:50:50.199507 (1010093) lic__man INFO    Unclaim everything for 'session_0'.
+2026-12-07 18:50:50.711962 (1010093) lic__man INFO    Unclaim everything for 'session_0'.
+2026-12-07 18:50:50.790403 (1010093) lic__man INFO    Claim 'fpv' for 'session_0'.
+2026-12-07 18:50:50.790425 (1010093) lic__man INFO    Claim 'fpv' for 'session_0/prove-1'.
+2026-12-07 18:52:35.898105 (1010093) lic__man INFO    Unclaim everything for 'session_0/prove-2'.
+2026-12-07 18:52:35.944667 (1010093) lic__man INFO    Unclaim everything for 'session_0/prove-1'.
+2026-12-07 18:52:36.945816 (1010093) lic__man INFO    Unclaim everything for 'session_0/prove-0'.
+2026-12-07 18:52:36.951783 (1010093) main____ INFO    About to exit: request to exit with status 0 received from analysis session 'session_0'
+2026-12-07 18:52:37.047869 (1010093) session_ INFO    Analysis session 'session_0' disconnected.
+2026-12-07 18:52:37.047969 (1010093) lic__man INFO    Unclaim everything for 'session_0'.
+2026-12-07 18:52:37.049503 (1010093) session_ INFO    Process for analysis session 'session_0' has exited with exit status '0'.
+2026-12-07 18:52:39.055384 (1010093) lic_core INFO    (2) checkin jasper_fao
+2026-12-07 18:52:39.056618 (1010093) main____ INFO    Exiting with status 0.

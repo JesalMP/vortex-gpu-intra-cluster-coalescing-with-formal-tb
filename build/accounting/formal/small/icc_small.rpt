@@ -1,0 +1,88 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.09 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: n01-zeus.olympus.ece.tamu.edu
+    User Name: jesalpatel290
+    Printed on: Monday, Dec 7, 2026 06:52:36 PM CST
+    Working Directory: /home/grads/j/jesalpatel290/vortex-gpu-intra-cluster-coalescing-with-formal-tb/build/accounting/formal/small
+
+
+==============================================================
+RESULTS
+==============================================================
+
+------------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                              |    Result    |  Engine  |  Bound  |  Time    
+------------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]-------------------------------------------------------------------------------------------------------------------------
+[1]   icc_core_formal.env_request_holds_while_stalled:precondition1                           covered         Ht            2    0.001 s      
+[2]   icc_core_formal.scoreboard.env_memory_responds_to_one_command:precondition1             covered         Ht            2    0.044 s      
+[3]   icc_core_formal.scoreboard.env_memory_holds_stalled_response:precondition1              covered         Ht            3    0.190 s      
+[4]   icc_core_formal.scoreboard.a_reset_blocks_handshakes                                    proven          Hp     Infinite    0.002 s      
+[5]   icc_core_formal.scoreboard.a_reset_blocks_handshakes:precondition1                      covered         PRE           1    0.000 s      
+[6]   icc_core_formal.scoreboard.a_reset_clears_state                                         proven          N      Infinite    0.000 s      
+[7]   icc_core_formal.scoreboard.a_reset_clears_state:precondition1                           covered         PRE           1    0.000 s      
+[8]   icc_core_formal.scoreboard.a_request_admission                                          proven          Mpcustom2  Infinite  55.129 s   
+[9]   icc_core_formal.scoreboard.a_command_valid                                              proven          Mpcustom2  Infinite  55.130 s   
+[10]  icc_core_formal.scoreboard.a_fill_admission                                             proven          Mpcustom2  Infinite  55.130 s   
+[11]  icc_core_formal.scoreboard.a_reply_valid                                                proven          Mpcustom2  Infinite  55.130 s   
+[12]  icc_core_formal.scoreboard.a_idle                                                       proven          Mpcustom2  Infinite  55.130 s   
+[13]  icc_core_formal.scoreboard.a_command_payload                                            proven          N      Infinite    1.087 s      
+[14]  icc_core_formal.scoreboard.a_command_payload:precondition1                              covered         Ht            2    0.001 s      
+[15]  icc_core_formal.scoreboard.a_command_id_namespace                                       proven          Mpcustom2  Infinite  55.130 s   
+[16]  icc_core_formal.scoreboard.a_command_id_namespace:precondition1                         covered         Ht            2    0.001 s      
+[17]  icc_core_formal.scoreboard.a_command_id_owned_once                                      proven          Mpcustom2  Infinite  29.157 s   
+[18]  icc_core_formal.scoreboard.a_command_id_owned_once:precondition1                        covered         Ht            2    0.001 s      
+[19]  icc_core_formal.scoreboard.a_id_reserved_during_fanout                                  proven          Mpcustom2  Infinite  55.130 s   
+[20]  icc_core_formal.scoreboard.a_id_reserved_during_fanout:precondition1                    covered         Ht            3    0.210 s      
+[21]  icc_core_formal.scoreboard.a_fill_has_reader_list                                       proven          Mpcustom2  Infinite  55.130 s   
+[22]  icc_core_formal.scoreboard.a_fill_has_reader_list:precondition1                         covered         Ht            2    0.044 s      
+[23]  icc_core_formal.scoreboard.a_reply_payload                                              proven          Mpcustom2  Infinite  87.522 s   
+[24]  icc_core_formal.scoreboard.a_reply_payload:precondition1                                covered         Ht            3    0.210 s      
+[25]  icc_core_formal.scoreboard.a_stalled_command                                            proven          Mpcustom2  Infinite  0.257 s    
+[26]  icc_core_formal.scoreboard.a_stalled_command:precondition1                              covered         Ht            2    0.001 s      
+[27]  icc_core_formal.scoreboard.a_stalled_reply                                              proven          AM     Infinite    0.828 s      
+[28]  icc_core_formal.scoreboard.a_stalled_reply:precondition1                                covered         Ht            3    0.232 s      
+[29]  icc_core_formal.scoreboard.a_visible_counters                                           proven          Mpcustom2  Infinite  55.130 s   
+[30]  icc_core_formal.scoreboard.g_core_stats.a_reset_clears_counters                         proven          Mpcustom2  Infinite  0.260 s    
+[31]  icc_core_formal.scoreboard.g_core_stats.a_reset_clears_counters:precondition1           covered         PRE           1    0.000 s      
+[32]  icc_core_formal.scoreboard.g_core_stats.a_allocation_counters                           proven          Mpcustom2  Infinite  55.130 s   
+[33]  icc_core_formal.scoreboard.g_core_stats.a_completion_counters                           proven          Mpcustom2  Infinite  55.130 s   
+[34]  icc_core_formal.scoreboard.g_core_stats.a_command_accounting                            proven          Hp     Infinite    4.104 s      
+[35]  icc_core_formal.scoreboard.g_core_stats.a_reply_accounting                              proven          Hp     Infinite    4.104 s      
+[36]  icc_core_formal.scoreboard.g_core_stats.a_reply_credits_match_reader_lists              proven          Mpcustom2  Infinite  57.513 s   
+[37]  icc_core_formal.scoreboard.g_core_stats.c_attribute_isolation                           covered         Ht            2    0.055 s      
+[38]  icc_core_formal.scoreboard.g_core_stats.g_wrap.c_read_counter_wrap                      covered         L       27 - 69    103.774 s    
+[39]  icc_core_formal.scoreboard.g_core_stats.g_wrap.c_reply_counter_wrap                     covered         B            26    3.728 s      
+[40]  icc_core_formal.scoreboard.a_bounded_drain                                              proven          N      Infinite    7.099 s      
+[41]  icc_core_formal.scoreboard.a_bounded_drain:precondition1                                covered         N            12    0.001 s      
+[42]  icc_core_formal.scoreboard.c_leader                                                     covered         Hp            1    0.004 s      
+[43]  icc_core_formal.scoreboard.c_full_table_bypass                                          covered         Ht            3    0.246 s      
+[44]  icc_core_formal.scoreboard.c_reader_limit_bypass                                        covered         Ht            3    0.274 s      
+[45]  icc_core_formal.scoreboard.c_nonmergeable_same_key                                      covered         Ht            2    0.078 s      
+[46]  icc_core_formal.scoreboard.c_bypass_credit_recovery                                     covered         Bm            4    0.233 s      
+[47]  icc_core_formal.scoreboard.c_all_slots_busy                                             covered         L             5    0.660 s      
+[48]  icc_core_formal.scoreboard.c_late_same_key_read                                         covered         Ht            3    0.299 s      
+[49]  icc_core_formal.scoreboard.c_command_replaced                                           covered         Ht            2    0.044 s      
+[50]  icc_core_formal.scoreboard.c_zero_cycle_fill                                            covered         Ht            2    0.044 s      
+[51]  icc_core_formal.scoreboard.c_out_of_order_fill                                          covered         Bm            4    0.296 s      
+[52]  icc_core_formal.scoreboard.c_id_reused                                                  covered         L         5 - 7    0.864 s      
+[53]  icc_core_formal.scoreboard.c_highest_tracked_id                                         covered         Ht            3    0.246 s      
+[54]  icc_core_formal.scoreboard.c_highest_bypass_id                                          covered         Ht            3    0.313 s      
+[55]  icc_core_formal.scoreboard.c_command_stall                                              covered         Ht            3    0.368 s      
+[56]  icc_core_formal.scoreboard.c_reply_stall                                                covered         Bm            4    0.308 s      
+[57]  icc_core_formal.scoreboard.c_fill_stall                                                 covered         Bm            4    0.336 s      
+[58]  icc_core_formal.scoreboard.c_drain_all_slots                                            covered         N            16    0.184 s      
+[59]  icc_core_formal.scoreboard.c_reset_queued                                               covered         Ht            3    0.380 s      
+[60]  icc_core_formal.scoreboard.c_reset_fanout                                               covered         L         4 - 7    0.270 s      
+[61]  icc_core_formal.scoreboard.g_merges.c_cross_src_merge                                   covered         Ht            2    0.090 s      
+[62]  icc_core_formal.scoreboard.g_merges.c_same_src_merge                                    covered         Ht            2    0.119 s      
+[63]  icc_core_formal.scoreboard.g_merges.c_merge_with_full_table                             covered         Ht            3    0.413 s      
+[64]  icc_core_formal.scoreboard.g_merges.c_merge_with_no_free_slots                          covered         L        5 - 14    0.822 s      
+[65]  icc_core_formal.scoreboard.g_merges.c_merge_while_command_stalled                       covered         Ht            2    0.143 s      
+[66]  icc_core_formal.scoreboard.g_merges.c_merge_on_fill                                     covered         Ht            2    0.159 s      
+[67]  icc_core_formal.scoreboard.g_merges.c_maximum_fanout                                    covered         Bm            4    0.352 s      
+[68]  icc_core_formal.scoreboard.g_spare_entry.c_reader_limit_with_spare_entry                covered         Ht            3    0.274 s      
